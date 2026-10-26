@@ -1,31 +1,32 @@
 // Shows one language at a time: the browser's preference (or #en / #zh in the URL), switchable
-// with the buttons. Without JavaScript both languages simply stay visible.
+// with the buttons. Load it in <head> so the page never flashes both languages; style.css hides
+// the other language from html[data-lang]. Without JavaScript both languages simply stay visible.
 (function () {
+  var root = document.documentElement;
   var stored = null;
   try { stored = localStorage.getItem("lang"); } catch (e) {}
   var fromHash = location.hash === "#en" ? "en" : location.hash === "#zh" ? "zh" : null;
   var browser = (navigator.language || "").toLowerCase().indexOf("zh") === 0 ? "zh" : "en";
-  var current = fromHash || stored || browser;
 
   function apply(lang) {
-    document.querySelectorAll("[lang]").forEach(function (el) {
-      if (el === document.documentElement) return;
-      var isZh = el.getAttribute("lang").indexOf("zh") === 0;
-      el.hidden = (lang === "zh") !== isZh;
-    });
+    root.dataset.lang = lang;
+    root.lang = lang === "zh" ? "zh-Hant" : "en";
+    var title = lang === "zh" ? root.dataset.titleZh : root.dataset.titleEn;
+    if (title) document.title = title;
     document.querySelectorAll(".lang-switch button").forEach(function (button) {
       button.setAttribute("aria-pressed", String(button.dataset.lang === lang));
     });
-    document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
   }
 
-  document.querySelectorAll(".lang-switch button").forEach(function (button) {
-    button.addEventListener("click", function () {
-      current = button.dataset.lang;
-      try { localStorage.setItem("lang", current); } catch (e) {}
-      apply(current);
+  apply(fromHash || stored || browser);
+
+  document.addEventListener("DOMContentLoaded", function () {
+    apply(root.dataset.lang);
+    document.querySelectorAll(".lang-switch button").forEach(function (button) {
+      button.addEventListener("click", function () {
+        try { localStorage.setItem("lang", button.dataset.lang); } catch (e) {}
+        apply(button.dataset.lang);
+      });
     });
   });
-
-  apply(current);
 })();
