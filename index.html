@@ -21,32 +21,36 @@
 <body>
 <a class="skip-link" href="#content"><span lang="zh-Hant">跳到內容</span><span lang="en">Skip to content</span></a>
 
-<!-- Icons, drawn after the SF Symbols the app uses. -->
+<!-- Icons. The i- ones inside the phones are drawn after the app's own glyphs (a 24-unit grid with
+     round strokes); the pen- ones are its pencil marks, which each mean one thing: a circle is
+     "in the Review Bin", a check is "keep", and an underline marks the one number to read first. -->
 <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
   <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M15 4.5 7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-question" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.4 9.3a2.7 2.7 0 1 1 3.9 2.4c-.8.4-1.3 1-1.3 1.9v.5"/></g><circle cx="12" cy="17" r="1.1" fill="currentColor"/></symbol>
-  <symbol id="i-ellipsis" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="7.8" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="16.2" cy="12" r="1.3" fill="currentColor"/></symbol>
-  <symbol id="i-trash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16M9 6.5V4.2h6v2.3M6 6.5l1 13a1.8 1.8 0 0 0 1.8 1.6h6.4A1.8 1.8 0 0 0 17 19.5l1-13M10 10.5v6.5M14 10.5v6.5"/></g></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M9 9Q12 4 15 9Q16 11 12 13"/></g><circle cx="12" cy="16.4" r="1.15" fill="currentColor"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></g></symbol>
+  <symbol id="i-safety" viewBox="0 0 24 24"><path d="M12 2 20 5v8l-3 5-5 4-5-4-3-5V5zM8 12l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l4 1M3 8V3h5"/></g></symbol>
+  <symbol id="i-delete" viewBox="0 0 24 24"><path d="M4 6h16M9 6V3h6v3M6 9l1 12h10l1-12M10 10v7M14 10v7" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M7 6 3 10l4 4M3 10h12q10 4.5 0 9h-4" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5 9.5 17.5 19.5 6.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14.5 4 9.5l5-5M4.5 9.5H14a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-tray" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 13.5 5.8 5h12.4L21 13.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 13.5h5.2l1 2.8h5.6l1-2.8H21"/></g></symbol>
-  <symbol id="i-tray-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9M8.3 8.5 12 12.2l3.7-3.7"/><path d="M3 14h5.2l1 2.8h5.6l1-2.8H21v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></g></symbol>
-  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5 20 5.6v6c0 5-3.4 8.7-8 9.9-4.6-1.2-8-4.9-8-9.9v-6z" fill="currentColor"/><path d="m8.3 12 2.6 2.6 4.8-5" fill="none" stroke="var(--shield-check, #fff)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="currentColor"/></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-8.5-5.1-8.5-11A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 8.5 2.9c0 5.9-8.5 11-8.5 11z" fill="currentColor"/></symbol>
   <symbol id="i-signal" viewBox="0 0 20 12"><rect x="0" y="8" width="3.4" height="4" rx="1" fill="currentColor"/><rect x="5.2" y="5.5" width="3.4" height="6.5" rx="1" fill="currentColor"/><rect x="10.4" y="3" width="3.4" height="9" rx="1" fill="currentColor"/><rect x="15.6" y="0" width="3.4" height="12" rx="1" fill="currentColor"/></symbol>
   <symbol id="i-wifi" viewBox="0 0 18 13"><path d="M9 12.6 6.3 9.7a3.8 3.8 0 0 1 5.4 0zM3.6 7a7.6 7.6 0 0 1 10.8 0l-1.6 1.7a5.3 5.3 0 0 0-7.6 0zM.9 4.2a11.5 11.5 0 0 1 16.2 0l-1.6 1.7a9.2 9.2 0 0 0-13 0z" fill="currentColor"/></symbol>
   <symbol id="i-battery" viewBox="0 0 28 13"><rect x=".7" y=".7" width="23.6" height="11.6" rx="3.6" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="1.2"/><rect x="2.4" y="2.4" width="20.2" height="8.2" rx="2.1" fill="currentColor"/><path d="M25.8 4.4v4.2a2 2 0 0 0 0-4.2z" fill="currentColor" fill-opacity=".45"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7"/></g></symbol>
   <symbol id="i-person" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0M3.5 3.5l17 17"/></g></symbol>
-  <symbol id="i-eye-off" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5c1.9 0 3.5.6 4.9 1.5M21.5 12S18 18.5 12 18.5c-1.9 0-3.5-.6-4.9-1.5M9.9 14.1a3 3 0 0 1 4.2-4.2M3.5 3.5l17 17"/></g></symbol>
-  <symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></g></symbol>
-  <symbol id="i-ring" viewBox="0 0 24 24"><g fill="none" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-opacity=".3"/><path d="M12 3.5a8.5 8.5 0 1 1-8.1 11" stroke="currentColor"/></g></symbol>
-  <symbol id="i-slider" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.3"/><circle cx="9" cy="17" r="2.3"/></g></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><g fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></g></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M7.5 4.8v14.4a1 1 0 0 0 1.5.9l11.4-7.2a1 1 0 0 0 0-1.8L9 3.9a1 1 0 0 0-1.5.9z" fill="currentColor"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <!-- Each mark scales evenly, so its stroke width (set in CSS) is in the symbol's own units and
+       demo.js can draw it in with a dash. The circle comes pre-stretched to each shape it goes round;
+       only the underline stretches, keeping its stroke width. -->
+  <symbol id="pen-circle" viewBox="0 0 100 70"><path pathLength="1" d="M14 38C10 18 38 8 60 10C84 12 96 26 92 42C88 58 60 64 40 61C20 58 6 48 12 32C15 24 24 18 34 15"/></symbol>
+  <symbol id="pen-circle-card" viewBox="0 0 85.2 128.5"><path pathLength="1" d="M11.93 69.76C8.52 33.04 32.38 14.69 51.12 18.36C71.57 22.03 81.79 47.73 78.38 77.1C74.98 106.47 51.12 117.49 34.08 111.98C17.04 106.47 5.11 88.11 10.22 58.74C12.78 44.06 20.45 33.04 28.97 27.54"/></symbol>
+  <symbol id="pen-circle-cell" viewBox="0 0 100 98"><path pathLength="1" d="M14 53.2C10 25.2 38 11.2 60 14C84 16.8 96 36.4 92 58.8C88 81.2 60 89.6 40 85.4C20 81.2 6 67.2 12 44.8C15 33.6 24 25.2 34 21"/></symbol>
+  <symbol id="pen-circle-frame" viewBox="0 0 70.8 100"><path pathLength="1" d="M9.91 54.29C7.08 25.71 26.9 11.43 42.48 14.29C59.47 17.14 67.97 37.14 65.14 60C62.3 82.86 42.48 91.43 28.32 87.14C14.16 82.86 4.25 68.57 8.5 45.71C10.62 34.29 16.99 25.71 24.07 21.43"/></symbol>
+  <symbol id="pen-check" viewBox="0 0 48 40"><path pathLength="1" d="M5 22L17 33C23 20 33 10 44 4"/></symbol>
+  <symbol id="pen-underline" viewBox="0 0 160 14" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M3 9C40 4 90 11 157 5"/></symbol>
 </svg>
 
 <header class="site-header">
@@ -86,6 +90,20 @@
       <li><svg aria-hidden="true"><use href="#i-person"/></svg><span lang="zh-Hant">免帳號</span><span lang="en">No account</span></li>
       <li><svg aria-hidden="true"><use href="#i-check"/></svg><span lang="zh-Hant">所有功能免費</span><span lang="en">Every feature free</span></li>
     </ul>
+
+    <!-- A month on film, like the app shows it: the shaky night shot is circled for the Review Bin. -->
+    <div class="hero-film" aria-hidden="true">
+      <div class="film-edge"><span>AlbumAce</span><span>2026.03</span></div>
+      <div class="film-frames">
+        <span class="film-frame"><img src="img/dog-beach.jpg" alt="" decoding="async"><span class="frame-no">▸ 011</span></span>
+        <span class="film-frame"><img src="img/latte.jpg" alt="" decoding="async"><span class="frame-no">▸ 012</span></span>
+        <span class="film-frame is-circled"><img src="img/night-blurry.jpg" alt="" decoding="async"><svg class="pen"><use href="#pen-circle-frame"/></svg><span class="frame-no">▸ 013 <b><span lang="zh-Hant">待刪</span><span lang="en">Bin</span></b></span></span>
+        <span class="film-frame"><img src="img/kitten.jpg" alt="" decoding="async"><span class="frame-no">▸ 014</span></span>
+        <span class="film-frame"><img src="img/corgi.jpg" alt="" decoding="async"><span class="frame-no">▸ 015</span></span>
+        <span class="film-frame"><img src="img/lake.jpg" alt="" decoding="async"><span class="frame-no">▸ 016</span></span>
+        <span class="film-frame"><img src="img/ramen.jpg" alt="" decoding="async"><span class="frame-no">▸ 017</span></span>
+      </div>
+    </div>
   </section>
 
   <!-- Swipe cleanup demo -->
@@ -101,16 +119,16 @@
     <ol class="steps">
       <li>
         <button type="button" class="step">
-          <span class="step-num">1</span>
+          <span class="step-num">01</span>
           <span class="step-text">
             <strong><span lang="zh-Hant">往左滑，放進待刪區</span><span lang="en">Swipe left for the Review Bin</span></strong>
-            <span class="step-desc"><span lang="zh-Hant">照片還不會被刪除，只是先放到一旁。</span><span lang="en">Nothing is deleted yet. The photo just moves aside.</span></span>
+            <span class="step-desc"><span lang="zh-Hant">照片會被圈起來放到一旁，還不會刪除。</span><span lang="en">The photo gets circled and set aside. Nothing is deleted yet.</span></span>
           </span>
         </button>
       </li>
       <li>
         <button type="button" class="step">
-          <span class="step-num">2</span>
+          <span class="step-num">02</span>
           <span class="step-text">
             <strong><span lang="zh-Hant">往右滑，保留</span><span lang="en">Swipe right to keep</span></strong>
             <span class="step-desc"><span lang="zh-Hant">按月份一張一張看，從最新或最舊開始都可以。</span><span lang="en">Go month by month, newest or oldest first.</span></span>
@@ -119,7 +137,7 @@
       </li>
       <li>
         <button type="button" class="step">
-          <span class="step-num">3</span>
+          <span class="step-num">03</span>
           <span class="step-text">
             <strong><span lang="zh-Hant">放錯了？點一下救回</span><span lang="en">Changed your mind? Tap to restore</span></strong>
             <span class="step-desc"><span lang="zh-Hant">待刪區裡的每一張，都能放大檢查、隨時救回。</span><span lang="en">Everything in the Review Bin can be checked up close and restored.</span></span>
@@ -128,7 +146,7 @@
       </li>
       <li>
         <button type="button" class="step">
-          <span class="step-num">4</span>
+          <span class="step-num">04</span>
           <span class="step-text">
             <strong><span lang="zh-Hant">確認後才刪除</span><span lang="en">Delete only when you're sure</span></strong>
             <span class="step-desc"><span lang="zh-Hant">iOS 會再問你一次，刪除的照片也會在「最近刪除」保留 30 天。</span><span lang="en">iOS asks you to confirm, and deleted photos stay in Recently Deleted for 30 days.</span></span>
@@ -146,75 +164,85 @@
             <div class="screen" data-screen="swipe">
               <div class="nav">
                 <span class="nav-side nav-back"><svg><use href="#i-chevron"/></svg><span lang="zh-Hant">滑動清理</span><span lang="en">Swipe</span></span>
-                <span class="nav-title"><span lang="zh-Hant">2026年3月</span><span lang="en">March 2026</span></span>
-                <span class="nav-side nav-end"><svg class="nav-icon"><use href="#i-question"/></svg></span>
+                <span class="nav-title nav-month">2026.03</span>
+                <span class="nav-side nav-end"><svg class="nav-icon"><use href="#i-help"/></svg></span>
               </div>
               <div class="swipe-body">
                 <div class="progress">
                   <div class="progress-track"><div class="progress-fill" data-progress></div></div>
                   <div class="progress-row">
-                    <span><span lang="zh-Hant">已整理 <span data-reviewed>12</span> / 48</span><span lang="en"><span data-reviewed>12</span> of 48 reviewed</span></span>
-                    <span class="binned" data-binned-label><svg><use href="#i-tray"/></svg><span data-binned>0</span></span>
+                    <span><span data-pos>013</span> / 048</span>
+                    <span><span lang="zh-Hant">待刪 <span data-binned>0</span> · 保留 <span data-kept>0</span></span><span lang="en"><span data-binned>0</span> binned · <span data-kept>0</span> kept</span></span>
                   </div>
                 </div>
                 <div class="deck">
+                  <p class="decision decision-bin"><b><span lang="zh-Hant">待刪</span><span lang="en">Bin</span></b><small><span lang="zh-Hant">放開就圈起來</span><span lang="en">Release to circle</span></small></p>
+                  <p class="decision decision-keep"><b><span lang="zh-Hant">保留</span><span lang="en">Keep</span></b><small><span lang="zh-Hant">放開就保留</span><span lang="en">Release to keep</span></small></p>
                   <div class="card" data-card="night">
+                    <span class="edge"><span>2026.03.02 23:48</span><span>1.8 MB</span></span>
                     <img src="img/night-blurry.jpg" alt="" decoding="async">
-                    <div class="card-meta"><b><span lang="zh-Hant">2026年3月2日 下午11:48</span><span lang="en">March 2, 2026 at 11:48 PM</span></b><small>1.8 MB</small></div>
-                    <span class="zoom-hint"><svg><use href="#i-expand"/></svg></span>
-                    <span class="tint tint-bin"></span><span class="tint tint-keep"></span>
-                    <span class="stamp stamp-bin"><svg><use href="#i-trash"/></svg><span lang="zh-Hant">待刪</span><span lang="en">Bin</span></span>
-                    <span class="stamp stamp-keep"><svg><use href="#i-check"/></svg><span lang="zh-Hant">保留</span><span lang="en">Keep</span></span>
+                    <span class="edge"><span>▸ 013</span><span class="zoom-hint"><span lang="zh-Hant">點一下放大</span><span lang="en">Tap to enlarge</span></span></span>
+                    <svg class="pen mark mark-circle"><use href="#pen-circle-card"/></svg>
+                    <svg class="pen mark mark-check"><use href="#pen-check"/></svg>
                   </div>
                   <div class="card" data-card="kitten">
+                    <span class="edge"><span>2026.03.05 08:12</span><span>2.7 MB</span></span>
                     <img src="img/kitten.jpg" alt="" decoding="async">
-                    <div class="card-meta"><b><span lang="zh-Hant">2026年3月5日 上午8:12</span><span lang="en">March 5, 2026 at 8:12 AM</span></b><small>2.7 MB</small></div>
-                    <span class="zoom-hint"><svg><use href="#i-expand"/></svg></span>
-                    <span class="tint tint-bin"></span><span class="tint tint-keep"></span>
-                    <span class="stamp stamp-bin"><svg><use href="#i-trash"/></svg><span lang="zh-Hant">待刪</span><span lang="en">Bin</span></span>
-                    <span class="stamp stamp-keep"><svg><use href="#i-check"/></svg><span lang="zh-Hant">保留</span><span lang="en">Keep</span></span>
+                    <span class="edge"><span>▸ 014</span><span class="zoom-hint"><span lang="zh-Hant">點一下放大</span><span lang="en">Tap to enlarge</span></span></span>
+                    <svg class="pen mark mark-circle"><use href="#pen-circle-card"/></svg>
+                    <svg class="pen mark mark-check"><use href="#pen-check"/></svg>
                   </div>
                   <div class="card" data-card="corgi">
+                    <span class="edge"><span>2026.03.09 16:36</span><span>3.2 MB</span></span>
                     <img src="img/corgi.jpg" alt="" decoding="async">
-                    <div class="card-meta"><b><span lang="zh-Hant">2026年3月9日 下午4:36</span><span lang="en">March 9, 2026 at 4:36 PM</span></b><small>3.2 MB</small></div>
-                    <span class="zoom-hint"><svg><use href="#i-expand"/></svg></span>
-                    <span class="tint tint-bin"></span><span class="tint tint-keep"></span>
-                    <span class="stamp stamp-bin"><svg><use href="#i-trash"/></svg><span lang="zh-Hant">待刪</span><span lang="en">Bin</span></span>
-                    <span class="stamp stamp-keep"><svg><use href="#i-check"/></svg><span lang="zh-Hant">保留</span><span lang="en">Keep</span></span>
+                    <span class="edge"><span>▸ 015</span><span class="zoom-hint"><span lang="zh-Hant">點一下放大</span><span lang="en">Tap to enlarge</span></span></span>
+                    <svg class="pen mark mark-circle"><use href="#pen-circle-card"/></svg>
+                    <svg class="pen mark mark-check"><use href="#pen-check"/></svg>
                   </div>
                   <div class="card" data-card="lake">
+                    <span class="edge"><span>2026.03.14 10:05</span><span>2.9 MB</span></span>
                     <img src="img/lake.jpg" alt="" decoding="async">
-                    <div class="card-meta"><b><span lang="zh-Hant">2026年3月14日 上午10:05</span><span lang="en">March 14, 2026 at 10:05 AM</span></b><small>2.9 MB</small></div>
-                    <span class="zoom-hint"><svg><use href="#i-expand"/></svg></span>
+                    <span class="edge"><span>▸ 016</span><span class="zoom-hint"><span lang="zh-Hant">點一下放大</span><span lang="en">Tap to enlarge</span></span></span>
                   </div>
                   <div class="card" data-card="ramen">
+                    <span class="edge"><span>2026.03.16 12:30</span><span>2.4 MB</span></span>
                     <img src="img/ramen.jpg" alt="" decoding="async">
-                    <div class="card-meta"><b><span lang="zh-Hant">2026年3月16日 下午12:30</span><span lang="en">March 16, 2026 at 12:30 PM</span></b><small>2.4 MB</small></div>
-                    <span class="zoom-hint"><svg><use href="#i-expand"/></svg></span>
+                    <span class="edge"><span>▸ 017</span><span class="zoom-hint"><span lang="zh-Hant">點一下放大</span><span lang="en">Tap to enlarge</span></span></span>
                   </div>
                 </div>
                 <div class="controls">
-                  <span class="ctl ctl-bin"><svg><use href="#i-trash"/></svg></span>
+                  <span class="ctl ctl-bin"><svg class="pen"><use href="#pen-circle"/></svg><span lang="zh-Hant">待刪</span><span lang="en">Bin</span></span>
                   <span class="ctl ctl-undo"><svg><use href="#i-undo"/></svg></span>
-                  <span class="ctl ctl-keep"><svg><use href="#i-check"/></svg></span>
+                  <span class="ctl ctl-keep"><svg class="pen"><use href="#pen-check"/></svg><span lang="zh-Hant">保留</span><span lang="en">Keep</span></span>
                 </div>
               </div>
             </div>
 
             <div class="screen" data-screen="bin">
               <div class="nav">
-                <span class="nav-side nav-back"><svg><use href="#i-chevron"/></svg><span lang="zh-Hant">2026年3月</span><span lang="en">March 2026</span></span>
+                <span class="nav-side nav-back"><svg><use href="#i-chevron"/></svg><span class="nav-month">2026.03</span></span>
                 <span class="nav-title"><span lang="zh-Hant">待刪區</span><span lang="en">Review Bin</span></span>
-                <span class="nav-side nav-end"><svg class="nav-icon"><use href="#i-ellipsis"/></svg></span>
+                <span class="nav-side nav-end"><svg class="nav-icon"><use href="#i-more"/></svg></span>
               </div>
-              <p class="bin-note"><svg><use href="#i-shield"/></svg><span><span lang="zh-Hant">這裡的項目都還沒被刪除。點一下可以放大檢查，或救回保留。</span><span lang="en">Nothing here has been deleted yet. Tap an item to take a closer look, or restore it to keep it.</span></span></p>
-              <div class="bin-grid">
-                <div class="bin-cell" data-cell="kitten"><img src="img/kitten.jpg" alt="" decoding="async"><span class="restore"><svg><use href="#i-undo"/></svg></span></div>
-                <div class="bin-cell" data-cell="night"><img src="img/night-blurry.jpg" alt="" decoding="async"><span class="restore"><svg><use href="#i-undo"/></svg></span></div>
+              <div class="bin-body">
+                <div class="bin-head edge-label">
+                  <span><span lang="zh-Hant">可釋放</span><span lang="en">Can Free Up</span></span>
+                  <span><span lang="zh-Hant">共 <span data-bin-count>2</span> 項</span><span lang="en"><span data-bin-count>2</span> <span data-bin-noun>items</span></span></span>
+                </div>
+                <p class="big-number"><span data-bin-size>4.5 MB</span><svg class="pen"><use href="#pen-underline"/></svg></p>
+                <p class="bin-note"><svg><use href="#i-safety"/></svg><span><span lang="zh-Hant">這裡的照片都還沒刪除。要等你確認之後，才會從相簿移除。</span><span lang="en">Nothing here has been deleted yet. Photos leave your library only after you confirm.</span></span></p>
+                <p class="bin-hint edge-label"><span lang="zh-Hant">點一下救回・按住放大</span><span lang="en">Tap to restore · Hold to enlarge</span></p>
+                <div class="bin-group-head">
+                  <b><span lang="zh-Hant">滑動清理</span><span lang="en">Swipe Cleanup</span></b>
+                  <small class="edge-label"><span lang="zh-Hant">共 <span data-bin-count>2</span> 項</span><span lang="en"><span data-bin-count>2</span> <span data-bin-noun>items</span></span> · <span data-bin-size>4.5 MB</span></small>
+                </div>
+                <div class="bin-grid">
+                  <div class="bin-cell" data-cell="kitten"><img src="img/kitten.jpg" alt="" decoding="async"><svg class="pen"><use href="#pen-circle-cell"/></svg><span class="cell-size">2.7 MB</span></div>
+                  <div class="bin-cell" data-cell="night"><img src="img/night-blurry.jpg" alt="" decoding="async"><svg class="pen"><use href="#pen-circle-cell"/></svg><span class="cell-size">1.8 MB</span></div>
+                </div>
               </div>
               <div class="bin-bar">
-                <p><span lang="zh-Hant">共 <span data-bin-count>2</span> 項・約 <span data-bin-size>4.5 MB</span></span><span lang="en"><span data-bin-count>2</span> <span data-bin-noun>items</span> · about <span data-bin-size>4.5 MB</span></span></p>
-                <span class="btn btn-danger" data-delete><span lang="zh-Hant">從相簿刪除</span><span lang="en">Delete from Library</span></span>
+                <span class="btn btn-danger" data-delete><svg><use href="#i-delete"/></svg><span lang="zh-Hant">從相簿刪除 <span data-bin-count>2</span> 項・約 <span data-bin-size>4.5 MB</span></span><span lang="en">Delete <span data-bin-count>2</span> from Library · about <span data-bin-size>4.5 MB</span></span></span>
               </div>
               <div class="alert-layer">
                 <div class="ios-alert">
@@ -228,12 +256,12 @@
               <div class="sheet-layer">
                 <span class="sheet-scrim"></span>
                 <div class="result-sheet">
-                  <span class="result-check"><svg><use href="#i-check"/></svg></span>
-                  <p class="result-label"><span lang="zh-Hant">已清理</span><span lang="en">Cleaned Up</span></p>
-                  <p class="result-size"><span data-result-size>1.8</span> MB</p>
+                  <span class="grabber"></span>
+                  <p class="result-label edge-label"><span lang="zh-Hant">已清理</span><span lang="en">Cleaned Up</span></p>
+                  <p class="big-number"><span><span data-result-size>1.8</span> MB</span><svg class="pen"><use href="#pen-underline"/></svg></p>
                   <p class="result-count"><span lang="zh-Hant">已刪除 1 項</span><span lang="en">1 item deleted</span></p>
-                  <p class="result-note"><span lang="zh-Hant">後悔了嗎？刪除的項目會在「照片」App 的「最近刪除」保留 30 天，之後或你清空「最近刪除」時才會真正釋放空間。</span><span lang="en">Changed your mind? Deleted items stay in Recently Deleted in the Photos app for 30 days. The space is freed after that, or when you empty Recently Deleted.</span></p>
-                  <span class="btn btn-accent"><span lang="zh-Hant">完成</span><span lang="en">Done</span></span>
+                  <p class="result-note"><svg><use href="#i-history"/></svg><span><span lang="zh-Hant">後悔了嗎？刪除的項目會在「照片」App 的「最近刪除」保留 30 天，之後或你清空「最近刪除」時才會真正釋放空間。</span><span lang="en">Changed your mind? Deleted items stay in Recently Deleted in the Photos app for 30 days. The space is freed after that, or when you empty Recently Deleted.</span></span></p>
+                  <span class="btn btn-primary"><span lang="zh-Hant">完成</span><span lang="en">Done</span></span>
                 </div>
               </div>
             </div>
@@ -253,7 +281,6 @@
       </div>
     </div>
   </section>
-
   <!-- Similar photos demo -->
   <section class="demo reverse" id="similar" data-demo="similar" aria-labelledby="similar-title">
     <div class="demo-head">
@@ -267,7 +294,7 @@
     <ol class="steps">
       <li>
         <button type="button" class="step">
-          <span class="step-num">1</span>
+          <span class="step-num">01</span>
           <span class="step-text">
             <strong><span lang="zh-Hant">自動找出相似照片</span><span lang="en">Finds lookalikes automatically</span></strong>
             <span class="step-desc"><span lang="zh-Hant">在 iPhone 上用 Apple Vision 分析，把拍攝時間相近、內容相像的照片分成一組。</span><span lang="en">Apple Vision analyzes your photos on your iPhone and groups shots that look alike and were taken close together.</span></span>
@@ -276,16 +303,16 @@
       </li>
       <li>
         <button type="button" class="step">
-          <span class="step-num">2</span>
+          <span class="step-num">02</span>
           <span class="step-text">
             <strong><span lang="zh-Hant">標出最佳的一張</span><span lang="en">Picks the best shot</span></strong>
-            <span class="step-desc"><span lang="zh-Hant">依清晰度和美感建議要保留的照片，其餘自動勾選；喜好項目一律不會被選。</span><span lang="en">Suggests the sharpest, best-looking photo to keep and selects the rest. Favorites are never selected.</span></span>
+            <span class="step-desc"><span lang="zh-Hant">依清晰度和美感建議要保留的那張並打勾，其餘的自動圈起來；喜好項目一律不會被圈。</span><span lang="en">Checks the sharpest, best-looking photo to keep and circles the rest. Favorites are never circled.</span></span>
           </span>
         </button>
       </li>
       <li>
         <button type="button" class="step">
-          <span class="step-num">3</span>
+          <span class="step-num">03</span>
           <span class="step-text">
             <strong><span lang="zh-Hant">一鍵移到待刪區</span><span lang="en">Move them to the Review Bin in one tap</span></strong>
             <span class="step-desc"><span lang="zh-Hant">一樣先放進待刪區，你確認之後才會刪除。</span><span lang="en">They still wait in the Review Bin until you confirm.</span></span>
@@ -303,40 +330,49 @@
               <div class="nav">
                 <span class="nav-side nav-back"><svg><use href="#i-chevron"/></svg>AlbumAce</span>
                 <span class="nav-title"><span lang="zh-Hant">相似照片</span><span lang="en">Similar Photos</span></span>
-                <span class="nav-side nav-end"><svg class="nav-icon"><use href="#i-ellipsis"/></svg></span>
+                <span class="nav-side nav-end"><svg class="nav-icon"><use href="#i-more"/></svg></span>
               </div>
               <div class="similar-body">
-                <div class="scan-card" data-scan>
-                  <div class="scan-row"><span class="spinner"></span><span><span lang="zh-Hant">正在分析照片… <span data-scan-count>640</span> / 4,026</span><span lang="en">Analyzing photos… <span data-scan-count>640</span> of 4,026</span></span></div>
+                <div class="scan" data-scan>
+                  <p class="scan-text"><span lang="zh-Hant">正在分析照片… <span data-scan-count>640</span> / 4,026</span><span lang="en">Analyzing photos… <span data-scan-count>640</span> of 4,026</span></p>
                   <div class="progress-track"><div class="progress-fill" data-scan-fill></div></div>
+                </div>
+                <div class="similar-head" data-head>
+                  <div class="bin-head edge-label">
+                    <span><span lang="zh-Hant">可釋放</span><span lang="en">Can Free Up</span></span>
+                    <span><span lang="zh-Hant"><span data-group-count>2</span> 組</span><span lang="en"><span data-group-count>2</span> <span data-group-noun>groups</span></span></span>
+                  </div>
+                  <p class="big-number"><span><span data-free>0.0</span> MB</span><svg class="pen"><use href="#pen-underline"/></svg></p>
+                  <p class="bin-hint edge-label"><span lang="zh-Hant">點一下圈起來・按住放大</span><span lang="en">Tap to circle · Hold to enlarge</span></p>
                 </div>
                 <div class="group" data-group="a">
                   <div class="group-head">
-                    <b><span lang="zh-Hant">2026年3月14日 下午3:20</span><span lang="en">Mar 14, 2026 at 3:20 PM</span></b>
-                    <small><span lang="zh-Hant">已選 <span data-sel>0</span> / 4</span><span lang="en"><span data-sel>0</span> of 4 selected</span></small>
+                    <b>2026.03.14 15:20</b>
+                    <small class="edge-label"><span lang="zh-Hant">圈了 <span data-sel>0</span> / 4</span><span lang="en"><span data-sel>0</span> of 4 circled</span></small>
                   </div>
                   <div class="group-grid">
-                    <div class="cell" data-pick><img src="img/dog-beach.jpg" alt="" decoding="async" style="--x: 38%; --y: 40%; --s: 1.2; --f: blur(.6px) brightness(.96)"><span class="check"><svg><use href="#i-check"/></svg></span></div>
-                    <div class="cell" data-best><img src="img/dog-beach.jpg" alt="" decoding="async" style="--x: 50%; --y: 38%; --s: 1.15"><span class="best-badge"><svg><use href="#i-star"/></svg><span lang="zh-Hant">最佳</span><span lang="en">Best</span></span><span class="check"><svg><use href="#i-check"/></svg></span></div>
-                    <div class="cell" data-pick><img src="img/dog-beach.jpg" alt="" decoding="async" style="--x: 60%; --y: 36%; --s: 1.2; --f: blur(.9px)"><span class="check"><svg><use href="#i-check"/></svg></span></div>
-                    <div class="cell" data-pick><img src="img/dog-beach.jpg" alt="" decoding="async" style="--x: 70%; --y: 42%; --s: 1.25; --f: blur(.5px) brightness(1.06)"><span class="check"><svg><use href="#i-check"/></svg></span></div>
+                    <div class="cell" data-pick data-mb="2.9"><img src="img/dog-beach.jpg" alt="" decoding="async" style="--x: 38%; --y: 40%; --s: 1.2; --f: blur(.6px) brightness(.96)"><svg class="pen mark mark-pick"><use href="#pen-circle-cell"/></svg></div>
+                    <div class="cell" data-best><img src="img/dog-beach.jpg" alt="" decoding="async" style="--x: 50%; --y: 38%; --s: 1.15"><span class="best-frame"></span><svg class="pen mark mark-best"><use href="#pen-check"/></svg></div>
+                    <div class="cell" data-pick data-mb="2.7"><img src="img/dog-beach.jpg" alt="" decoding="async" style="--x: 60%; --y: 36%; --s: 1.2; --f: blur(.9px)"><svg class="pen mark mark-pick"><use href="#pen-circle-cell"/></svg></div>
+                    <div class="cell" data-pick data-mb="3.2"><img src="img/dog-beach.jpg" alt="" decoding="async" style="--x: 70%; --y: 42%; --s: 1.25; --f: blur(.5px) brightness(1.06)"><svg class="pen mark mark-pick"><use href="#pen-circle-cell"/></svg></div>
                   </div>
+                  <span class="keep-all"><svg class="pen"><use href="#pen-check"/></svg><span lang="zh-Hant">全部保留</span><span lang="en">Keep All</span></span>
                 </div>
                 <div class="group" data-group="b">
                   <div class="group-head">
-                    <b><span lang="zh-Hant">2026年2月8日 上午10:05</span><span lang="en">Feb 8, 2026 at 10:05 AM</span></b>
-                    <small><span lang="zh-Hant">已選 <span data-sel>0</span> / <span data-total>3</span></span><span lang="en"><span data-sel>0</span> of <span data-total>3</span> selected</span></small>
+                    <b>2026.02.08 10:05</b>
+                    <small class="edge-label"><span lang="zh-Hant">圈了 <span data-sel>0</span> / <span data-total>3</span></span><span lang="en"><span data-sel>0</span> of <span data-total>3</span> circled</span></small>
                   </div>
                   <div class="group-grid">
-                    <div class="cell" data-best><img src="img/latte.jpg" alt="" decoding="async" style="--x: 50%; --y: 46%; --s: 1.5"><span class="best-badge"><svg><use href="#i-star"/></svg><span lang="zh-Hant">最佳</span><span lang="en">Best</span></span><span class="check"><svg><use href="#i-check"/></svg></span></div>
-                    <div class="cell" data-favorite><img src="img/latte.jpg" alt="" decoding="async" style="--x: 46%; --y: 50%; --s: 1.75; --r: -9deg"><span class="fav"><svg><use href="#i-heart"/></svg></span><span class="check"><svg><use href="#i-check"/></svg></span></div>
-                    <div class="cell" data-pick><img src="img/latte.jpg" alt="" decoding="async" style="--x: 54%; --y: 44%; --s: 1.6; --r: 7deg; --f: brightness(.82) blur(.6px)"><span class="check"><svg><use href="#i-check"/></svg></span></div>
+                    <div class="cell" data-best><img src="img/latte.jpg" alt="" decoding="async" style="--x: 50%; --y: 46%; --s: 1.5"><span class="best-frame"></span><svg class="pen mark mark-best"><use href="#pen-check"/></svg></div>
+                    <div class="cell" data-favorite><img src="img/latte.jpg" alt="" decoding="async" style="--x: 46%; --y: 50%; --s: 1.75; --r: -9deg"><span class="fav"><svg><use href="#i-heart"/></svg></span></div>
+                    <div class="cell" data-pick data-mb="2.8"><img src="img/latte.jpg" alt="" decoding="async" style="--x: 54%; --y: 44%; --s: 1.6; --r: 7deg; --f: brightness(.82) blur(.6px)"><svg class="pen mark mark-pick"><use href="#pen-circle-cell"/></svg></div>
                   </div>
+                  <span class="keep-all"><svg class="pen"><use href="#pen-check"/></svg><span lang="zh-Hant">全部保留</span><span lang="en">Keep All</span></span>
                 </div>
               </div>
               <div class="move-bar">
-                <span class="btn btn-accent" data-move><svg><use href="#i-tray-down"/></svg><span lang="zh-Hant">移到待刪區（4）</span><span lang="en">Move to Review Bin (4)</span></span>
-                <small><span lang="zh-Hant">約 11.6 MB</span><span lang="en">about 11.6 MB</span></small>
+                <span class="btn btn-move" data-move><span lang="zh-Hant">4 項移到待刪區・約 11.6 MB</span><span lang="en">Move 4 to Review Bin · about 11.6 MB</span></span>
               </div>
             </div>
           </div>
@@ -358,23 +394,20 @@
   <!-- More -->
   <section class="more" aria-labelledby="more-title">
     <h2 id="more-title" class="section-title"><span lang="zh-Hant">還有更多清理方式</span><span lang="en">More ways to tidy up</span></h2>
-    <ul class="feature-grid">
+    <ol class="feature-list">
       <li>
-        <span class="feature-icon"><svg aria-hidden="true"><use href="#i-grid"/></svg></span>
-        <h3><span lang="zh-Hant">分類快速清理</span><span lang="en">Quick categories</span></h3>
+        <h3><span class="feature-num" aria-hidden="true">01</span><span><span lang="zh-Hant">分類快速清理</span><span lang="en">Quick categories</span></span></h3>
         <p><span lang="zh-Hant">截圖、螢幕錄影、大型影片、原況照片、連拍多餘的照片、可能模糊的照片，一類一類清。</span><span lang="en">Screenshots, screen recordings, large videos, Live Photos, extra burst shots and possibly blurry photos, one category at a time.</span></p>
       </li>
       <li>
-        <span class="feature-icon"><svg aria-hidden="true"><use href="#i-ring"/></svg></span>
-        <h3><span lang="zh-Hant">可釋放空間一目瞭然</span><span lang="en">See what you can free up</span></h3>
-        <p><span lang="zh-Hant">首頁的圓環顯示手機的儲存空間，以及清理之後能多出多少。</span><span lang="en">The home screen shows your iPhone's storage and how much space a cleanup would give back.</span></p>
+        <h3><span class="feature-num" aria-hidden="true">02</span><span><span lang="zh-Hant">可釋放空間一目瞭然</span><span lang="en">See what you can free up</span></span></h3>
+        <p><span lang="zh-Hant">首頁最上面就是清理之後能釋放的空間，下面一條線標出 iPhone 已用和剩下的容量。</span><span lang="en">The home screen leads with how much space a cleanup would free, over a bar showing your iPhone's used and free storage.</span></p>
       </li>
       <li>
-        <span class="feature-icon"><svg aria-hidden="true"><use href="#i-slider"/></svg></span>
-        <h3><span lang="zh-Hant">相似標準自己調</span><span lang="en">Matching your way</span></h3>
-        <p><span lang="zh-Hant">嚴格、適中、寬鬆三種相似標準，找出你想整理的程度。</span><span lang="en">Choose strict, medium or loose matching to find as many lookalikes as you want.</span></p>
+        <h3><span class="feature-num" aria-hidden="true">03</span><span><span lang="zh-Hant">相似標準自己調</span><span lang="en">Matching your way</span></span></h3>
+        <p><span lang="zh-Hant">嚴格、適中、寬鬆三種相似標準，找出你想整理的程度。</span><span lang="en">Choose strict, balanced or loose matching to find as many lookalikes as you want.</span></p>
       </li>
-    </ul>
+    </ol>
   </section>
 
   <!-- Privacy -->
