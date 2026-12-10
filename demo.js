@@ -20,15 +20,11 @@
     return new DOMException("The demo moved on", "AbortError");
   }
 
-  // Animations this file started; CSS transitions and the spinner's CSS animation are left alone.
+  // Animations this file started. CSS ones, like the caption's fade-in and transitions, are left
+  // alone when a demo pauses or stops.
   function isScripted(animation) {
     return !(window.CSSAnimation && animation instanceof CSSAnimation) &&
       !(window.CSSTransition && animation instanceof CSSTransition);
-  }
-
-  // Pausing also stops the scan spinner, but never the caption's fade-in or CSS transitions.
-  function isPausable(animation) {
-    return isScripted(animation) || animation.animationName === "spin";
   }
 
   // One playthrough of a demo. When the demo jumps or restarts, the old run stops at its next
@@ -103,14 +99,17 @@
     });
   }
 
-  // Swipe cleanup: bin a blurry shot and, by mistake, a kitten; keep the corgi; restore the
-  // kitten from the Review Bin; delete the rest.
+  // Swipe cleanup: circle a shaky night shot and, by mistake, a kitten; keep the corgi; restore
+  // the kitten from the Review Bin; delete the rest.
   function swipeScene(section) {
     var screen = $(section, ".phone-screen");
     var touch = $(section, ".touch");
     var swipe = $(section, '[data-screen="swipe"]');
     var bin = $(section, '[data-screen="bin"]');
     var cards = $$(section, ".card");
+    var binLabel = $(section, ".decision-bin");
+    var keepLabel = $(section, ".decision-keep");
+    var undo = $(section, ".ctl-undo");
     var kitten = $(section, '[data-cell="kitten"]');
     var night = $(section, '[data-cell="night"]');
     var alertLayer = $(section, ".alert-layer");
@@ -120,12 +119,18 @@
     var sheet = $(section, ".result-sheet");
     var total = 48;
     var behind = "translateY(3.6cqw) scale(0.94)";
+    // A pencil mark's dash offset: 1.02 hides it (see .mark in home.css), 0 draws it in full.
+    var hidden = 1.02;
 
-    function setCounts(reviewed, binned) {
-      setText(section, "[data-reviewed]", reviewed);
+    function frameLabel(n) { return ("00" + n).slice(-3); }
+
+    // pos is the frame number on top of the deck; binned and kept count this visit's swipes.
+    function setCounts(pos, binned, kept) {
+      setText(section, "[data-pos]", frameLabel(pos));
       setText(section, "[data-binned]", binned);
-      $(section, "[data-binned-label]").classList.toggle("is-hidden", binned === 0);
-      $(section, "[data-progress]").style.setProperty("--p", reviewed / total);
+      setText(section, "[data-kept]", kept);
+      $(section, "[data-progress]").style.setProperty("--p", (pos - 1) / total);
+      undo.classList.toggle("is-enabled", binned + kept > 0);
     }
 
     function layoutCards(top) {
@@ -134,9 +139,11 @@
         card.style.transform = rel < 0 ? "translateX(-160cqw)" : rel === 0 ? "none" : behind;
         card.style.opacity = rel < 0 || rel > 1 ? "0" : "1";
         card.style.zIndex = String(10 - Math.abs(rel));
-        $$(card, ".stamp, .tint").forEach(function (el) { el.style.opacity = "0"; });
+        $$(card, ".mark").forEach(function (el) { el.style.strokeDashoffset = ""; });
         $(card, ".zoom-hint").style.opacity = rel === 0 ? "1" : "0";
       });
+      binLabel.style.opacity = "0";
+      keepLabel.style.opacity = "0";
     }
 
     function showScreen(name) {
@@ -154,6 +161,7 @@
       [kitten, night].forEach(function (cell) {
         cell.style.transform = "";
         cell.style.opacity = "";
+        $(cell, ".pen").style.strokeDashoffset = "";
       });
       kitten.style.display = withKitten ? "" : "none";
       setBinCount(withKitten ? 2 : 1);
@@ -170,22 +178,23 @@
       setText(section, "[data-result-size]", "1.8");
     }
 
-    function setup(top, reviewed, binned, screenName, withKitten) {
+    function setup(top, pos, binned, kept, screenName, withKitten) {
       showScreen(screenName);
       layoutCards(top);
-      setCounts(reviewed, binned);
+      setCounts(pos, binned, kept);
       setBin(withKitten);
       hideOverlays();
     }
 
-    // Drags the top card with a finger, then flings it off screen like the app does.
+    // Drags the top card with a finger, drawing the pencil mark as it goes, then flings it off
+    // screen like the app does.
     function swipeCard(run, index, toBin, quick) {
       var card = cards[index];
       var next = cards[index + 1];
       var after = cards[index + 2];
       var sign = toBin ? -1 : 1;
-      var stamp = $(card, toBin ? ".stamp-bin" : ".stamp-keep");
-      var tint = $(card, toBin ? ".tint-bin" : ".tint-keep");
+      var mark = $(card, toBin ? ".mark-circle" : ".mark-check");
+      var label = toBin ? binLabel : keepLabel;
       var unit = screen.clientWidth / 100;
       var dragX = sign * 34;
       var dragMs = quick ? 420 : 760;
@@ -202,8 +211,9 @@
         return Promise.all([
           run.animate(card, [{ transform: "none" }, { transform: held }], { duration: dragMs, easing: ease }),
           run.animate(touch, [{ transform: at(start) }, { transform: at(end) }], { duration: dragMs, easing: ease }),
-          run.animate(stamp, [{ opacity: 0 }, { opacity: 1 }], { duration: dragMs * 0.75, delay: dragMs * 0.25, easing: "linear" }),
-          run.animate(tint, [{ opacity: 0 }, { opacity: 1 }], { duration: dragMs, easing: "linear" })
+          // The mark is complete a little before the finger stops: past the point of no return.
+          run.animate(mark, [{ strokeDashoffset: hidden }, { strokeDashoffset: 0 }], { duration: dragMs * 0.8, easing: ease }),
+          run.animate(label, [{ opacity: 0 }, { opacity: 1 }], { duration: dragMs * 0.8, easing: "linear" })
         ]);
       }).then(function () {
         var moves = [
@@ -211,7 +221,8 @@
             { transform: held },
             { transform: "translate(" + sign * 150 + "cqw, 4cqw) rotate(" + sign * 14 + "deg)" }
           ], { duration: 260, easing: "ease-in" }),
-          run.animate(touch, [{ opacity: 1 }, { opacity: 0 }], { duration: 160 })
+          run.animate(touch, [{ opacity: 1 }, { opacity: 0 }], { duration: 160 }),
+          run.animate(label, [{ opacity: 1 }, { opacity: 0 }], { duration: 120 })
         ];
         if (next) {
           moves.push(run.animate(next, [{ transform: behind }, { transform: "none" }], {
@@ -245,45 +256,46 @@
       return chain;
     }
 
+    // A card held partway through a swipe, for the still frames.
+    function hold(card, toBin) {
+      var sign = toBin ? -1 : 1;
+      card.style.transform = "translate(" + sign * 26 + "cqw, 1cqw) rotate(" + sign * 5 + "deg)";
+      $(card, toBin ? ".mark-circle" : ".mark-check").style.strokeDashoffset = "0";
+      (toBin ? binLabel : keepLabel).style.opacity = "1";
+    }
+
     var steps = [
       {
-        // Swipe left: a blurry night shot, then the kitten (the "mistake").
-        enter: function () {
-          setup(0, 12, 0, "swipe", true);
-          setText(section, "[data-binned]", 0);
-        },
+        // Swipe left: a shaky night shot, then the kitten (the "mistake").
+        enter: function () { setup(0, 13, 0, 0, "swipe", true); },
         run: function (run) {
           return run.wait(500)
             .then(function () { return swipeCard(run, 0, true, false); })
-            .then(function () { setCounts(13, 1); return run.wait(380); })
+            .then(function () { setCounts(14, 1, 0); return run.wait(380); })
             .then(function () { return swipeCard(run, 1, true, true); })
-            .then(function () { setCounts(14, 2); return run.wait(800); });
+            .then(function () { setCounts(15, 2, 0); return run.wait(800); });
         },
         still: function () {
-          setup(0, 12, 0, "swipe", true);
-          cards[0].style.transform = "translate(-26cqw, 1cqw) rotate(-5deg)";
-          $(cards[0], ".stamp-bin").style.opacity = "1";
-          $(cards[0], ".tint-bin").style.opacity = "1";
+          setup(0, 13, 0, 0, "swipe", true);
+          hold(cards[0], true);
         }
       },
       {
         // Swipe right: keep the corgi.
-        enter: function () { setup(2, 14, 2, "swipe", true); },
+        enter: function () { setup(2, 15, 2, 0, "swipe", true); },
         run: function (run) {
           return run.wait(300)
             .then(function () { return swipeCard(run, 2, false, false); })
-            .then(function () { setCounts(15, 2); return run.wait(900); });
+            .then(function () { setCounts(16, 2, 1); return run.wait(900); });
         },
         still: function () {
-          setup(2, 14, 2, "swipe", true);
-          cards[2].style.transform = "translate(26cqw, 1cqw) rotate(5deg)";
-          $(cards[2], ".stamp-keep").style.opacity = "1";
-          $(cards[2], ".tint-keep").style.opacity = "1";
+          setup(2, 15, 2, 0, "swipe", true);
+          hold(cards[2], false);
         }
       },
       {
-        // Open the Review Bin and restore the kitten.
-        enter: function () { setup(3, 15, 2, "swipe", true); },
+        // Open the Review Bin and tap the kitten to restore it.
+        enter: function () { setup(3, 16, 2, 1, "swipe", true); },
         run: function (run) {
           var push = { duration: 480, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" };
           return Promise.all([
@@ -292,13 +304,18 @@
           ]).then(function () {
             return run.wait(700);
           }).then(function () {
-            return tap(run, touch, screen, $(kitten, ".restore"));
+            return tap(run, touch, screen, kitten);
+          }).then(function () {
+            // The circle comes off first, then the photo leaves the Review Bin.
+            return run.animate($(kitten, ".pen"), [{ strokeDashoffset: 0 }, { strokeDashoffset: hidden }], {
+              duration: 320, easing: "ease-in"
+            });
           }).then(function () {
             var before = night.getBoundingClientRect();
             return run.animate(kitten, [
               { opacity: 1, transform: "none" },
-              { opacity: 0, transform: "scale(0.5)" }
-            ], { duration: 260, easing: "ease-in" }).then(function () {
+              { opacity: 0, transform: "scale(0.6)" }
+            ], { duration: 240, easing: "ease-in" }).then(function () {
               kitten.style.display = "none";
               setBinCount(1);
               var after = night.getBoundingClientRect();
@@ -313,15 +330,15 @@
           });
         },
         still: function () {
-          setup(3, 15, 2, "bin", true);
-          var p = center(screen, $(kitten, ".restore"));
+          setup(3, 16, 2, 1, "bin", true);
+          var p = center(screen, kitten);
           touch.style.transform = at(p);
           touch.style.opacity = "1";
         }
       },
       {
         // Delete: iOS asks, then the result sheet counts up what was freed.
-        enter: function () { setup(3, 15, 2, "bin", false); },
+        enter: function () { setup(3, 16, 2, 1, "bin", false); },
         run: function (run) {
           return run.wait(400).then(function () {
             return tap(run, touch, screen, $(section, "[data-delete]"));
@@ -355,7 +372,7 @@
           });
         },
         still: function () {
-          setup(3, 15, 2, "bin", false);
+          setup(3, 16, 2, 1, "bin", false);
           sheetLayer.style.visibility = "visible";
           scrim.style.opacity = "1";
           sheet.style.transform = "none";
@@ -366,61 +383,88 @@
     return { steps: steps };
   }
 
-  // Similar photos: the scan finds two groups, picks the best of each, selects the rest, and
-  // moves them to the Review Bin in one tap.
+  // Similar photos: the scan finds two groups; the best of each is checked and the rest circled,
+  // except a favorite; then the circled photos go to the Review Bin in one tap.
   function similarScene(section) {
     var screen = $(section, ".phone-screen");
     var touch = $(section, ".touch");
     var scan = $(section, "[data-scan]");
     var fill = $(section, "[data-scan-fill]");
+    var head = $(section, "[data-head]");
     var groups = $$(section, ".group");
     var cells = $$(section, ".cell");
     var picks = cells.filter(function (cell) { return cell.hasAttribute("data-pick"); });
     var bests = cells.filter(function (cell) { return cell.hasAttribute("data-best"); });
-    var favorite = $(section, "[data-favorite] .fav");
+    var favorite = $(section, ".fav");
     var bar = $(section, ".move-bar");
     var moveButton = $(section, "[data-move]");
     var scanned = 640;
     var library = 4026;
+    var hidden = 1.02;
+    var pickedMB = picks.reduce(function (sum, cell) { return sum + parseFloat(cell.dataset.mb); }, 0);
 
     function setScan(count) {
       setText(section, "[data-scan-count]", count.toLocaleString("en-US"));
       fill.style.setProperty("--p", count / library);
     }
 
-    function setSelected(group, selected, total) {
-      setText(group, "[data-sel]", selected);
+    // "Can Free Up": what the circled photos add up to.
+    function setFree(mb) {
+      setText(section, "[data-free]", mb.toFixed(1));
+    }
+
+    function setGroupCount(count) {
+      setText(section, "[data-group-count]", count);
+      setText(section, "[data-group-noun]", count === 1 ? "group" : "groups");
+    }
+
+    // "Circled 3 / 4", in amber once anything is circled.
+    function setCircled(group, circled, total) {
+      setText(group, "[data-sel]", circled);
       if (total !== undefined) setText(group, "[data-total]", total);
+      $(group, ".group-head small").classList.toggle("is-circled", circled > 0);
+    }
+
+    function groupOf(cell) {
+      return groups[0].contains(cell) ? groups[0] : groups[1];
     }
 
     // stage: "scanning", "found", "ranked" or "moved".
     function setup(stage) {
+      var ranked = stage === "ranked";
+      var moved = stage === "moved";
       scan.style.display = stage === "scanning" ? "" : "none";
       scan.style.height = "";
       scan.style.opacity = "";
-      scan.style.marginBottom = "";
       setScan(scanned);
+      head.style.display = stage === "scanning" ? "none" : "";
+      head.style.opacity = "";
       groups.forEach(function (group) {
         group.style.display = stage === "scanning" ? "none" : "";
         group.style.opacity = "";
         group.style.transform = "";
         group.style.height = "";
-        group.style.marginBottom = "";
+        group.style.marginTop = "";
       });
-      var ranked = stage === "ranked" || stage === "moved";
+      if (moved) groups[0].style.display = "none";
       cells.forEach(function (cell) {
-        cell.style.display = stage === "moved" && cell.hasAttribute("data-pick") ? "none" : "";
+        var isPick = cell.hasAttribute("data-pick");
+        cell.style.display = moved && isPick ? "none" : "";
         cell.style.opacity = "";
         cell.style.transform = "";
-        cell.classList.toggle("is-selected", stage === "ranked" && cell.hasAttribute("data-pick"));
-        cell.classList.toggle("show-best", ranked && cell.hasAttribute("data-best"));
-        $$(cell, ".best-badge, .check").forEach(function (el) { el.style.transform = ""; });
+        cell.classList.toggle("is-picked", ranked && isPick);
+        cell.classList.toggle("is-best", (ranked || moved) && cell.hasAttribute("data-best"));
+        $$(cell, ".mark, .best-frame").forEach(function (el) {
+          el.style.strokeDashoffset = "";
+          el.style.opacity = "";
+        });
       });
-      if (stage === "moved") groups[0].style.display = "none";
-      setSelected(groups[0], stage === "ranked" ? 3 : 0, 4);
-      setSelected(groups[1], stage === "ranked" ? 1 : 0, stage === "moved" ? 2 : 3);
+      setCircled(groups[0], ranked ? 3 : 0);
+      setCircled(groups[1], ranked ? 1 : 0, moved ? 2 : 3);
+      setFree(ranked ? pickedMB : 0);
+      setGroupCount(moved ? 1 : 2);
       favorite.style.transform = "";
-      bar.style.transform = stage === "ranked" ? "none" : "translateY(110%)";
+      bar.style.transform = ranked ? "none" : "translateY(110%)";
       touch.style.opacity = "0";
     }
 
@@ -441,23 +485,38 @@
       })));
     }
 
-    // Shrinks an element's height to nothing, taking the column gap with it.
+    // Shrinks an element's height to nothing, taking the space above it too.
     function collapse(run, el) {
-      var height = el.offsetHeight;
+      var style = getComputedStyle(el);
       el.style.overflow = "hidden";
       return run.animate(el, [
-        { height: height + "px", opacity: 1, marginBottom: "0px" },
-        { height: "0px", opacity: 0, marginBottom: "-4cqw" }
+        { height: el.offsetHeight + "px", marginTop: style.marginTop, paddingBottom: style.paddingBottom, opacity: 1 },
+        { height: "0px", marginTop: "0px", paddingBottom: "0px", opacity: 0 }
       ], { duration: 320, easing: "ease-in-out" }).then(function () {
         el.style.display = "none";
         el.style.overflow = "";
+        el.style.paddingBottom = "";
       });
     }
 
-    function pop(run, el, delay) {
-      return run.animate(el, [
-        { transform: "scale(0.4)" }, { transform: "scale(1.2)" }, { transform: "scale(1)" }
-      ], { duration: 320, delay: delay || 0, easing: "ease-out" });
+    function draw(run, mark, duration) {
+      return run.animate(mark, [{ strokeDashoffset: hidden }, { strokeDashoffset: 0 }], {
+        duration: duration, easing: "ease-out"
+      });
+    }
+
+    // Counts the big number from one size to another.
+    function countFree(run, from, to, duration) {
+      var ticks = 10;
+      var chain = Promise.resolve();
+      for (var k = 1; k <= ticks; k++) {
+        (function (k) {
+          chain = chain.then(function () { return run.wait(duration / ticks); }).then(function () {
+            setFree(from + (to - from) * k / ticks);
+          });
+        })(k);
+      }
+      return chain;
     }
 
     var steps = [
@@ -474,7 +533,13 @@
             })(i);
           }
           var grouping = run.wait(700)
-            .then(function () { return showGroup(run, groups[0]); })
+            .then(function () {
+              head.style.display = "";
+              return Promise.all([
+                run.animate(head, [{ opacity: 0 }, { opacity: 1 }], { duration: 300 }),
+                showGroup(run, groups[0])
+              ]);
+            })
             .then(function () { return run.wait(400); })
             .then(function () { return showGroup(run, groups[1]); });
           return Promise.all([counting, grouping])
@@ -489,22 +554,32 @@
         run: function (run) {
           return run.wait(400).then(function () {
             return Promise.all(bests.map(function (cell, i) {
-              cell.classList.add("show-best");
-              return pop(run, $(cell, ".best-badge"), i * 160);
+              return run.wait(i * 200).then(function () {
+                var drawn = Promise.all([
+                  run.animate($(cell, ".best-frame"), [{ opacity: 0 }, { opacity: 1 }], { duration: 240 }),
+                  draw(run, $(cell, ".mark-best"), 360)
+                ]);
+                cell.classList.add("is-best");
+                return drawn;
+              });
             }));
           }).then(function () {
-            return run.wait(500);
+            return run.wait(450);
           }).then(function () {
             var chain = Promise.resolve();
-            var counts = [0, 0];
+            var circled = [0, 0];
+            var free = 0;
             picks.forEach(function (cell) {
               chain = chain.then(function () {
-                cell.classList.add("is-selected");
-                var g = groups[0].contains(cell) ? 0 : 1;
-                counts[g] += 1;
-                setSelected(groups[g], counts[g]);
-                return pop(run, $(cell, ".check"));
-              }).then(function () { return run.wait(80); });
+                var drawn = draw(run, $(cell, ".mark-pick"), 340);
+                cell.classList.add("is-picked");
+                var g = groups.indexOf(groupOf(cell));
+                circled[g] += 1;
+                setCircled(groups[g], circled[g]);
+                var from = free;
+                free += parseFloat(cell.dataset.mb);
+                return Promise.all([drawn, countFree(run, from, free, 300)]);
+              }).then(function () { return run.wait(90); });
             });
             return chain;
           }).then(function () {
@@ -536,17 +611,19 @@
             }).concat([
               run.animate(bar, [{ transform: "none" }, { transform: "translateY(110%)" }], {
                 duration: 320, delay: 200, easing: "ease-in"
-              })
+              }),
+              countFree(run, pickedMB, 0, 400)
             ]));
           }).then(function () {
             picks.forEach(function (cell) {
               cell.style.display = "none";
-              cell.classList.remove("is-selected");
+              cell.classList.remove("is-picked");
             });
-            setSelected(groups[0], 0);
-            setSelected(groups[1], 0, 2);
+            setCircled(groups[0], 0);
+            setCircled(groups[1], 0, 2);
             return collapse(run, groups[0]);
           }).then(function () {
+            setGroupCount(1);
             return run.wait(2000);
           });
         },
@@ -603,8 +680,8 @@
     });
     if (this.caption.dataset.step !== String(i)) {
       this.caption.dataset.step = String(i);
-      this.caption.innerHTML = '<span class="step-num">' + (i + 1) + "</span><span>" +
-        $(this.stepButtons[i], "strong").innerHTML + "</span>";
+      this.caption.innerHTML = '<span class="step-num">' + $(this.stepButtons[i], ".step-num").textContent +
+        "</span><span>" + $(this.stepButtons[i], "strong").innerHTML + "</span>";
     }
   };
 
@@ -672,13 +749,13 @@
   Demo.prototype.pause = function () {
     if (this.paused) return;
     this.paused = true;
-    this.animations().filter(isPausable).forEach(function (a) { a.pause(); });
+    this.animations().filter(isScripted).forEach(function (a) { a.pause(); });
   };
 
   Demo.prototype.resume = function () {
     if (!this.paused) return;
     this.paused = false;
-    this.animations().filter(isPausable).forEach(function (a) { a.play(); });
+    this.animations().filter(isScripted).forEach(function (a) { a.play(); });
   };
 
   Demo.prototype.update = function () {
@@ -707,7 +784,7 @@
         observer.unobserve(entry.target);
       });
     }, { rootMargin: "0px 0px -8% 0px" });
-    $$(document, ".demo-head, .steps, .demo-phone, .feature-grid li, .privacy-inner, .plan, .closing").forEach(function (el) {
+    $$(document, ".demo-head, .steps, .demo-phone, .feature-list li, .privacy-inner, .plan, .closing").forEach(function (el) {
       if (el.getBoundingClientRect().top > window.innerHeight) {
         el.classList.add("reveal");
         observer.observe(el);
