@@ -13,6 +13,9 @@
     root.lang = lang === "zh" ? "zh-Hant" : "en";
     var title = lang === "zh" ? root.dataset.titleZh : root.dataset.titleEn;
     if (title) document.title = title;
+    document.querySelectorAll("[data-label-zh]").forEach(function (el) {
+      el.setAttribute("aria-label", lang === "zh" ? el.dataset.labelZh : el.dataset.labelEn);
+    });
     document.querySelectorAll(".lang-switch button").forEach(function (button) {
       button.setAttribute("aria-pressed", String(button.dataset.lang === lang));
     });

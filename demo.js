@@ -1,4 +1,5 @@
-// Plays the two phone demos on the home page.
+// The home page's script: plays the two phone demos, fades in content as it scrolls into view, and
+// lets the keyboard scroll the film strip.
 //
 // Each demo is a list of steps. A step has three parts: enter() sets the phone to how it looks
 // when the step starts, run() animates it, and still() shows a single frame for people who prefer
@@ -792,10 +793,22 @@
     });
   }
 
+  // The arrow keys scroll the film strip once it has focus. It's only a tab stop while some of it is
+  // out of view.
+  function focusFilm() {
+    var film = $(document, ".film-frames");
+    if (!film || !("ResizeObserver" in window)) return;
+    new ResizeObserver(function () {
+      if (film.scrollWidth > film.clientWidth) film.tabIndex = 0;
+      else film.removeAttribute("tabindex");
+    }).observe(film);
+  }
+
   var scenes = { swipe: swipeScene, similar: similarScene };
   $$(document, "[data-demo]").forEach(function (section) {
     var scene = scenes[section.dataset.demo];
     if (scene && section.animate) new Demo(section, scene(section));
   });
   revealOnScroll();
+  focusFilm();
 })();

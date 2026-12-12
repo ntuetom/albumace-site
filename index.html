@@ -13,6 +13,8 @@
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="icon.png">
   <link rel="apple-touch-icon" href="icon.png">
+  <link rel="preload" href="fonts/LXGWWenKaiTC-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/LXGWWenKaiTC-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="home.css">
   <script src="lang.js"></script>
@@ -91,17 +93,17 @@
       <li><svg aria-hidden="true"><use href="#i-check"/></svg><span lang="zh-Hant">所有功能免費</span><span lang="en">Every feature free</span></li>
     </ul>
 
-    <!-- A month on film, like the app shows it: the shaky night shot is circled for the Review Bin. -->
-    <div class="hero-film" aria-hidden="true">
-      <div class="film-edge"><span>AlbumAce</span><span>2026.03</span></div>
-      <div class="film-frames">
-        <span class="film-frame"><img src="img/dog-beach.jpg" alt="" decoding="async"><span class="frame-no">▸ 011</span></span>
-        <span class="film-frame"><img src="img/latte.jpg" alt="" decoding="async"><span class="frame-no">▸ 012</span></span>
-        <span class="film-frame is-circled"><img src="img/night-blurry.jpg" alt="" decoding="async"><svg class="pen"><use href="#pen-circle-frame"/></svg><span class="frame-no">▸ 013 <b><span lang="zh-Hant">待刪</span><span lang="en">Bin</span></b></span></span>
-        <span class="film-frame"><img src="img/kitten.jpg" alt="" decoding="async"><span class="frame-no">▸ 014</span></span>
-        <span class="film-frame"><img src="img/corgi.jpg" alt="" decoding="async"><span class="frame-no">▸ 015</span></span>
-        <span class="film-frame"><img src="img/lake.jpg" alt="" decoding="async"><span class="frame-no">▸ 016</span></span>
-        <span class="film-frame"><img src="img/ramen.jpg" alt="" decoding="async"><span class="frame-no">▸ 017</span></span>
+    <!-- A strip of film like the ones on the app's home screen, which scrolls sideways where it
+         doesn't fit. The shaky night shot is circled for the Review Bin. -->
+    <div class="hero-film">
+      <div class="film-frames" role="img" aria-label="一段底片，共七張照片，拍糊的夜景被圈起來，放進待刪區。" data-label-zh="一段底片，共七張照片，拍糊的夜景被圈起來，放進待刪區。" data-label-en="A strip of film with seven photos. A blurry night shot is circled for the Review Bin.">
+        <span class="film-frame"><img src="img/dog-beach.jpg" alt="" decoding="async"><span class="frame-no">▸ 01</span></span>
+        <span class="film-frame"><img src="img/latte.jpg" alt="" decoding="async"><span class="frame-no">▸ 02</span></span>
+        <span class="film-frame"><img src="img/night-blurry.jpg" alt="" decoding="async"><svg class="pen"><use href="#pen-circle-frame"/></svg><span class="frame-no">▸ 03</span></span>
+        <span class="film-frame"><img src="img/kitten.jpg" alt="" decoding="async"><span class="frame-no">▸ 04</span></span>
+        <span class="film-frame"><img src="img/corgi.jpg" alt="" decoding="async"><span class="frame-no">▸ 05</span></span>
+        <span class="film-frame"><img src="img/lake.jpg" alt="" decoding="async"><span class="frame-no">▸ 06</span></span>
+        <span class="film-frame"><img src="img/ramen.jpg" alt="" decoding="async"><span class="frame-no">▸ 07</span></span>
       </div>
     </div>
   </section>
