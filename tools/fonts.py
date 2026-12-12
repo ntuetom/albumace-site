@@ -52,9 +52,10 @@ NO_BREAK_SPACE = chr(0xA0)
 
 
 def site_characters():
-    """Printable ASCII, and every other character in the pages and scripts, comments included."""
+    """Printable ASCII, and every other character in the pages, scripts and stylesheets, comments
+    included."""
     chars = {chr(c) for c in range(0x20, 0x7F)}
-    files = [*ROOT.rglob("*.html"), *ROOT.glob("*.js")]
+    files = [*ROOT.rglob("*.html"), *ROOT.glob("*.js"), *ROOT.glob("*.css")]
     if not files:
         raise SystemExit(f"No pages found in {ROOT}")
     for path in files:
@@ -68,14 +69,11 @@ def characters_in(path):
 
 
 def report_missing(characters):
-    """Prints what no font has. Text in Space Mono falls back to LXGW WenKai, so a character needs
-    to be in only one of them, but in both weights."""
+    """Prints what LXGW WenKai lacks, in either weight. Labels in Space Mono fall back to it, but not
+    the other way round, so it needs every character."""
     complete = True
     for style in STYLES:
-        covered = set()
-        for family in ("LXGWWenKaiTC", "SpaceMono"):
-            covered |= characters_in(OUTPUT / f"{family}-{style}.woff2")
-        missing = sorted(characters - covered)
+        missing = sorted(characters - characters_in(OUTPUT / f"LXGWWenKaiTC-{style}.woff2"))
         if missing:
             complete = False
             print(f"{style} is missing {len(missing)}: {' '.join(missing)}")
