@@ -3,8 +3,7 @@
 /* Film-edge lettering: small monospaced capitals, like the dates a camera prints on film. */
 .eyebrow,
 .edge-label,
-.frame-no,
-.film-edge {
+.frame-no {
   font-family: var(--mono);
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -19,10 +18,10 @@
 .section-title {
   margin: 0;
   text-align: center;
+  text-wrap: balance;
   font-size: clamp(26px, 3.6vw, 38px);
   line-height: 1.2;
-  font-weight: 800;
-  letter-spacing: -0.015em;
+  font-weight: 700;
 }
 
 .section-lead {
@@ -38,7 +37,7 @@
   align-items: center;
   gap: 6px;
   color: var(--ink);
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: underline;
   text-decoration-color: var(--line);
   text-decoration-thickness: 1.5px;
@@ -92,11 +91,13 @@
   margin: 0;
   font-size: clamp(38px, 7vw, 68px);
   line-height: 1.12;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-weight: 700;
 }
 
 .hero h1 em { font-style: normal; }
+
+/* English is longer, so on a phone it shrinks to keep each sentence on one line. */
+.hero h1 [lang="en"] { font-size: min(1em, 8.5vw); }
 
 .hero .lead {
   max-width: 34em;
@@ -138,10 +139,13 @@
   color: var(--ink);
 }
 
-/* A strip of film across the page, running off both edges. Its frames are centered, so a narrow
-   screen shows the middle of the roll. */
+/* A strip of film across the page, running off both edges. Its first frame lines up with the page's
+   content. Where the seven frames don't fit, they scroll sideways between the sprocket holes, like
+   the strips on the app's home screen. */
 .hero-film {
   --frame-h: 210px;
+  --frame-w: calc(var(--frame-h) * 2 / 3);
+  --frame-gap: 11px;
   margin: 56px -16px 0;
   background: var(--film);
   overflow: hidden;
@@ -153,31 +157,34 @@
   content: "";
   display: block;
   height: 8px;
-  margin: 10px 0;
+  margin: 10px 0 4px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='8'%3E%3Crect x='6' width='10' height='8' rx='1.5' fill='%232e2c28'/%3E%3C/svg%3E") repeat-x center;
 }
 
-.film-edge {
-  display: flex;
-  justify-content: space-between;
-  max-width: 1072px;
-  margin: 0 auto;
-  padding: 0 16px 10px;
-  color: var(--edge);
-  font-size: 11px;
-  line-height: 1;
-}
+.hero-film::after { margin: 4px 0 10px; }
 
 .film-frames {
   display: flex;
-  justify-content: center;
-  gap: 12px;
+  gap: var(--frame-gap);
+  padding-block: 6px;
+  padding-inline: max(16px, (100% - 7 * var(--frame-w) - 6 * var(--frame-gap)) / 2);
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.film-frames::-webkit-scrollbar { display: none; }
+
+/* Drawn inside the strip, which would cut off an outline around it. */
+.film-frames:focus-visible {
+  outline: 2px solid var(--print);
+  outline-offset: -2px;
 }
 
 .film-frame {
   position: relative;
   flex: none;
-  width: calc(var(--frame-h) * 2 / 3);
+  width: var(--frame-w);
 }
 
 .film-frame img {
@@ -197,13 +204,6 @@
   text-align: left;
 }
 
-/* Amber on film reads as "in the Review Bin", like the app's month strips. */
-.frame-no b {
-  margin-left: 0.5em;
-  color: var(--crayon);
-  font-weight: 600;
-}
-
 .film-frame .pen {
   position: absolute;
   top: -8px;
@@ -215,8 +215,7 @@
 
 @media (max-width: 640px) {
   .hero { padding-top: 48px; }
-  .hero-film { --frame-h: 156px; margin-top: 44px; }
-  .film-frames { gap: 10px; }
+  .hero-film { --frame-h: 156px; --frame-gap: 10px; margin-top: 44px; }
 }
 
 /* Demo sections */
@@ -251,9 +250,11 @@
   margin: 0;
   font-size: clamp(30px, 4.4vw, 46px);
   line-height: 1.18;
-  font-weight: 800;
-  letter-spacing: -0.015em;
+  font-weight: 700;
 }
+
+/* Like the English headline: one sentence per line on a phone. */
+.demo-head h2 [lang="en"] { font-size: min(1em, 7.2vw); }
 
 .steps {
   grid-area: steps;
@@ -394,7 +395,7 @@
     min-height: 2.6em;
     margin: 0;
     font-size: 15px;
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1.35;
   }
 
@@ -460,7 +461,7 @@
   border-radius: calc(var(--pw) * 0.135);
   background: var(--paper);
   color: var(--ink);
-  font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Helvetica Neue", sans-serif;
+  font-family: var(--text);
   line-height: 1.25;
   container-type: inline-size;
   isolation: isolate;
@@ -490,6 +491,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 1cqw 7.5cqw 0 10cqw;
+  font-family: var(--system);
   font-size: 4.1cqw;
   font-weight: 600;
 }
@@ -560,7 +562,7 @@
 
 .nav-month {
   font-family: var(--mono);
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .nav-end { justify-content: flex-end; }
@@ -700,7 +702,7 @@
 
 .decision b {
   font-size: 5.6cqw;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .decision small {
@@ -790,8 +792,8 @@
   display: inline-block;
   margin: 1.5cqw 0 0;
   font-family: var(--mono);
-  font-size: 11cqw;
-  font-weight: 500;
+  font-size: 11.2cqw;
+  font-weight: 700;
   line-height: 1.1;
   white-space: nowrap;
 }
@@ -810,7 +812,7 @@
   gap: 2.4cqw;
   margin: 6cqw 0 0;
   padding: 3cqw 3.4cqw;
-  border-radius: 2cqw;
+  border-radius: 1cqw;
   background: var(--amber);
   color: var(--queue);
   font-size: 3.4cqw;
@@ -838,8 +840,8 @@
 }
 
 .bin-group-head b {
-  font-size: 4.8cqw;
-  font-weight: 800;
+  font-size: 4.3cqw;
+  font-weight: 700;
 }
 
 .bin-group-head small {
@@ -946,6 +948,7 @@
   border-radius: 4.6cqw;
   background: var(--ios-alert);
   color: var(--ios-alert-text);
+  font-family: var(--system);
   -webkit-backdrop-filter: blur(20px);
   backdrop-filter: blur(20px);
   text-align: center;
@@ -1015,10 +1018,12 @@
   font-size: 2.9cqw;
 }
 
+.result-sheet .big-number { font-size: 12.2cqw; }
+
 .result-count {
   margin: 4.5cqw 0 0;
   color: var(--muted);
-  font-size: 3.8cqw;
+  font-size: 4.3cqw;
 }
 
 .result-note {
@@ -1027,7 +1032,7 @@
   margin: 5cqw 0 0;
   padding: 3cqw;
   border: 0.25cqw solid var(--line);
-  border-radius: 2cqw;
+  border-radius: 1cqw;
   background: var(--card);
   font-size: 3.2cqw;
   line-height: 1.45;
@@ -1094,7 +1099,7 @@
 .group-head b {
   font-family: var(--mono);
   font-size: 3.8cqw;
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .group-head small {
@@ -1201,8 +1206,8 @@
   padding: 0 3cqw;
   border: 0.25cqw solid var(--line);
   border-radius: 2cqw;
-  font-size: 3.6cqw;
-  font-weight: 600;
+  font-size: 3.8cqw;
+  font-weight: 700;
 }
 
 .keep-all .pen {
@@ -1287,7 +1292,7 @@
   color: var(--queue);
   font-family: var(--mono);
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .feature-list p {
@@ -1385,7 +1390,7 @@
   color: var(--muted);
   font-family: var(--mono);
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -1393,7 +1398,7 @@
 .plan-price {
   margin: 6px 0 20px;
   font-size: 28px;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.25;
 }
 
