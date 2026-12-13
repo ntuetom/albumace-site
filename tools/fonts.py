@@ -46,8 +46,6 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "fonts"
 STYLES = ("Regular", "Bold")
 
-# In neither font, so visitors see it in their system font, as in the app.
-SYSTEM_ONLY = "▸"
 NO_BREAK_SPACE = chr(0xA0)
 
 
@@ -61,7 +59,7 @@ def site_characters():
     for path in files:
         text = path.read_text(encoding="utf-8")
         chars.update(html.unescape(text) if path.suffix == ".html" else text)
-    return {c for c in chars if c.isprintable() or c == NO_BREAK_SPACE} - set(SYSTEM_ONLY)
+    return {c for c in chars if c.isprintable() or c == NO_BREAK_SPACE}
 
 
 def characters_in(path):
