@@ -39,6 +39,8 @@
   <symbol id="i-signal" viewBox="0 0 20 12"><rect x="0" y="8" width="3.4" height="4" rx="1" fill="currentColor"/><rect x="5.2" y="5.5" width="3.4" height="6.5" rx="1" fill="currentColor"/><rect x="10.4" y="3" width="3.4" height="9" rx="1" fill="currentColor"/><rect x="15.6" y="0" width="3.4" height="12" rx="1" fill="currentColor"/></symbol>
   <symbol id="i-wifi" viewBox="0 0 18 13"><path d="M9 12.6 6.3 9.7a3.8 3.8 0 0 1 5.4 0zM3.6 7a7.6 7.6 0 0 1 10.8 0l-1.6 1.7a5.3 5.3 0 0 0-7.6 0zM.9 4.2a11.5 11.5 0 0 1 16.2 0l-1.6 1.7a9.2 9.2 0 0 0-13 0z" fill="currentColor"/></symbol>
   <symbol id="i-battery" viewBox="0 0 28 13"><rect x=".7" y=".7" width="23.6" height="11.6" rx="3.6" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="1.2"/><rect x="2.4" y="2.4" width="20.2" height="8.2" rx="2.1" fill="currentColor"/><path d="M25.8 4.4v4.2a2 2 0 0 0 0-4.2z" fill="currentColor" fill-opacity=".45"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-review" viewBox="0 0 24 24"><path d="M3 12 6 6h12l3 6v7H3v-7h5l2 3h4l2-3h5" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7"/></g></symbol>
   <symbol id="i-person" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0M3.5 3.5l17 17"/></g></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><g fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></g></symbol>
@@ -139,8 +141,8 @@
       <li>
         <button type="button" class="step">
           <span class="step-text">
-            <strong><span lang="zh-Hant">放錯了？點一下救回</span><span lang="en">Changed your mind? Tap to restore</span></strong>
-            <span class="step-desc"><span lang="zh-Hant">待刪區裡的每一張，都能放大檢查、隨時救回。</span><span lang="en">Everything in the Review Bin can be checked up close and restored.</span></span>
+            <strong><span lang="zh-Hant">放錯了？隨時救回</span><span lang="en">Changed your mind? Restore it</span></strong>
+            <span class="step-desc"><span lang="zh-Hant">待刪區裡的照片，點一下就能放大檢查。要留下，就按「救回」。</span><span lang="en">Tap any photo in the Review Bin to check it up close. To keep it, tap Restore.</span></span>
           </span>
         </button>
       </li>
@@ -177,33 +179,33 @@
                   <div class="card" data-card="night">
                     <span class="edge"><span lang="zh-Hant">3月2日 星期一</span><span lang="en">Monday, Mar 2</span></span>
                     <img src="img/night-blurry.jpg" alt="" decoding="async">
-                    <span class="edge"><span class="zoom-hint"><span lang="zh-Hant">點一下放大</span><span lang="en">Tap to enlarge</span></span></span>
+                    <span class="edge"></span>
                     <svg class="pen mark mark-circle"><use href="#pen-circle-card"/></svg>
                     <svg class="pen mark mark-check"><use href="#pen-check"/></svg>
                   </div>
                   <div class="card" data-card="kitten">
                     <span class="edge"><span lang="zh-Hant">3月5日 星期四</span><span lang="en">Thursday, Mar 5</span></span>
                     <img src="img/kitten.jpg" alt="" decoding="async">
-                    <span class="edge"><span class="zoom-hint"><span lang="zh-Hant">點一下放大</span><span lang="en">Tap to enlarge</span></span></span>
+                    <span class="edge"></span>
                     <svg class="pen mark mark-circle"><use href="#pen-circle-card"/></svg>
                     <svg class="pen mark mark-check"><use href="#pen-check"/></svg>
                   </div>
                   <div class="card" data-card="corgi">
                     <span class="edge"><span lang="zh-Hant">3月9日 星期一</span><span lang="en">Monday, Mar 9</span></span>
                     <img src="img/corgi.jpg" alt="" decoding="async">
-                    <span class="edge"><span class="zoom-hint"><span lang="zh-Hant">點一下放大</span><span lang="en">Tap to enlarge</span></span></span>
+                    <span class="edge"></span>
                     <svg class="pen mark mark-circle"><use href="#pen-circle-card"/></svg>
                     <svg class="pen mark mark-check"><use href="#pen-check"/></svg>
                   </div>
                   <div class="card" data-card="lake">
                     <span class="edge"><span lang="zh-Hant">3月14日 星期六</span><span lang="en">Saturday, Mar 14</span></span>
                     <img src="img/lake.jpg" alt="" decoding="async">
-                    <span class="edge"><span class="zoom-hint"><span lang="zh-Hant">點一下放大</span><span lang="en">Tap to enlarge</span></span></span>
+                    <span class="edge"></span>
                   </div>
                   <div class="card" data-card="ramen">
                     <span class="edge"><span lang="zh-Hant">3月16日 星期一</span><span lang="en">Monday, Mar 16</span></span>
                     <img src="img/ramen.jpg" alt="" decoding="async">
-                    <span class="edge"><span class="zoom-hint"><span lang="zh-Hant">點一下放大</span><span lang="en">Tap to enlarge</span></span></span>
+                    <span class="edge"></span>
                   </div>
                 </div>
                 <div class="controls">
@@ -218,17 +220,16 @@
               <div class="nav">
                 <span class="nav-side nav-back"><svg><use href="#i-chevron"/></svg><span lang="zh-Hant">2026年3月</span><span lang="en">March 2026</span></span>
                 <span class="nav-title"><span lang="zh-Hant">待刪區</span><span lang="en">Review Bin</span></span>
-                <span class="nav-side nav-end"><svg class="nav-icon"><use href="#i-more"/></svg></span>
+                <span class="nav-side nav-end"><span lang="zh-Hant">選取</span><span lang="en">Select</span><svg class="nav-icon"><use href="#i-more"/></svg></span>
               </div>
               <div class="bin-body">
                 <p class="lead-label"><span lang="zh-Hant">可釋放</span><span lang="en">Can Free Up</span></p>
                 <p class="big-number"><span data-bin-size>5 MB</span><svg class="pen"><use href="#pen-underline"/></svg></p>
-                <p class="bin-note"><svg><use href="#i-safety"/></svg><span><span lang="zh-Hant">這裡的照片都還沒刪除。要等你確認之後，才會從相簿移除。</span><span lang="en">Nothing here has been deleted yet. Photos leave your library only after you confirm.</span></span></p>
-                <p class="pick-hint"><span lang="zh-Hant">點一下救回，按住放大</span><span lang="en">Tap to restore, hold to enlarge</span></p>
+                <p class="bin-note"><svg><use href="#i-safety"/></svg><span><span lang="zh-Hant">都還沒刪除，等你確認</span><span lang="en">Nothing is deleted until you confirm</span></span></p>
                 <p class="bin-group-head"><span lang="zh-Hant">滑動清理</span><span lang="en">Swipe Cleanup</span></p>
                 <div class="bin-grid">
                   <div class="bin-cell" data-cell="kitten"><img src="img/kitten.jpg" alt="" decoding="async"><svg class="pen"><use href="#pen-circle-cell"/></svg></div>
-                  <div class="bin-cell" data-cell="night"><img src="img/night-blurry.jpg" alt="" decoding="async"><svg class="pen"><use href="#pen-circle-cell"/></svg></div>
+                  <div class="bin-cell"><img src="img/night-blurry.jpg" alt="" decoding="async"><svg class="pen"><use href="#pen-circle-cell"/></svg></div>
                 </div>
               </div>
               <div class="bin-bar">
@@ -256,6 +257,26 @@
               </div>
             </div>
 
+          </div>
+          <!-- A photo from the Review Bin, opened full screen. -->
+          <div class="viewer">
+            <img class="viewer-photo" src="img/kitten.jpg" alt="" decoding="async">
+            <div class="viewer-top">
+              <span class="viewer-close" data-close><svg><use href="#i-close"/></svg></span>
+              <p class="viewer-date"><span lang="zh-Hant">3月5日</span><span lang="en">March 5</span><small><span lang="zh-Hant">1 / 2</span><span lang="en">1 of 2</span></small></p>
+            </div>
+            <div class="viewer-bottom">
+              <div class="viewer-strip">
+                <span class="strip-cell is-current"><img src="img/kitten.jpg" alt="" decoding="async"><svg class="pen"><use href="#pen-circle-cell"/></svg></span>
+                <span class="strip-cell"><img src="img/night-blurry.jpg" alt="" decoding="async"><svg class="pen"><use href="#pen-circle-frame"/></svg></span>
+              </div>
+              <div class="viewer-actions">
+                <span class="btn btn-restore" data-restore><svg><use href="#i-undo"/></svg><span lang="zh-Hant">救回</span><span lang="en">Restore</span></span>
+                <span class="btn btn-danger"><svg><use href="#i-delete"/></svg><span lang="zh-Hant">從相簿刪除 1 項</span><span lang="en">Delete 1<br>from Library</span></span>
+                <span class="btn btn-move"><svg><use href="#i-review"/></svg><span lang="zh-Hant">放回待刪區</span><span lang="en">Put Back in Review Bin</span></span>
+              </div>
+            </div>
+            <span class="home-indicator"></span>
           </div>
           <span class="touch"></span>
           <span class="home-indicator"></span>
@@ -317,7 +338,7 @@
               <div class="nav">
                 <span class="nav-side nav-back"><svg><use href="#i-chevron"/></svg>AlbumAce</span>
                 <span class="nav-title"><span lang="zh-Hant">相似照片</span><span lang="en">Similar Photos</span></span>
-                <span class="nav-side nav-end"><svg class="nav-icon"><use href="#i-more"/></svg></span>
+                <span class="nav-side nav-end"><span lang="zh-Hant">選取</span><span lang="en">Select</span><svg class="nav-icon"><use href="#i-more"/></svg></span>
               </div>
               <div class="similar-body">
                 <div class="scan" data-scan>
@@ -327,7 +348,6 @@
                 <div class="similar-head" data-head>
                   <p class="lead-label"><span lang="zh-Hant">可釋放</span><span lang="en">Can Free Up</span></p>
                   <p class="big-number"><span data-free>0 kB</span><svg class="pen"><use href="#pen-underline"/></svg></p>
-                  <p class="pick-hint"><span lang="zh-Hant">點一下圈起來，按住放大</span><span lang="en">Tap to circle, hold to enlarge</span></p>
                 </div>
                 <div class="group" data-group="a">
                   <div class="group-head">
