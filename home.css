@@ -527,7 +527,10 @@
   white-space: nowrap;
 }
 
-.nav-end { justify-content: flex-end; }
+.nav-end {
+  justify-content: flex-end;
+  gap: 4.9cqw;
+}
 
 .nav-icon { width: 6.4cqw; height: 6.4cqw; }
 
@@ -596,7 +599,7 @@
   border-radius: 1cqw;
 }
 
-/* What the app letters on the film: the day the photo was taken above, how to enlarge it below. */
+/* The film above and below the photo. The app letters the day it was taken on the top one. */
 .edge {
   flex: none;
   display: flex;
@@ -606,8 +609,6 @@
   font-size: 3.3cqw;
   white-space: nowrap;
 }
-
-.zoom-hint { margin-left: auto; }
 
 /* Drawn as the card is dragged: an amber circle round it toward the Review Bin, a check on it
    toward keeping. demo.js draws them by moving the dash offset from 1.02 (hidden) to 0. */
@@ -755,6 +756,7 @@
 
 .bin-note {
   display: flex;
+  align-items: center;
   gap: 2.4cqw;
   margin: 6cqw 0 0;
   padding: 3cqw 3.4cqw;
@@ -771,19 +773,14 @@
   height: 5cqw;
 }
 
-.pick-hint {
-  margin: 3.6cqw 0 0;
-  color: var(--muted);
-  font-size: 3.3cqw;
-}
-
 .bin-group-head {
   margin: 5cqw 0 2cqw;
   font-size: 4.3cqw;
   font-weight: 700;
 }
 
-/* Thumbnails on a full-width strip of film, each circled: everything here is in the Review Bin. */
+/* Thumbnails on a full-width strip of film, each circled: everything here is in the Review Bin. A
+   restored one stays in its place without the circle. */
 .bin-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -805,16 +802,21 @@
   object-fit: cover;
 }
 
-.bin-cell .pen {
+.bin-cell .pen,
+.strip-cell .pen {
   position: absolute;
   top: 6%;
   left: 7%;
+  z-index: 1;
   width: 86%;
   height: 84%;
   stroke-width: 3.2;
   stroke-dasharray: 1 1.1;
   stroke-dashoffset: 0;
 }
+
+.bin-cell.is-restored .pen,
+.viewer.is-restored .is-current .pen { stroke-dashoffset: 1.02; }
 
 .bin-bar,
 .move-bar {
@@ -1004,7 +1006,7 @@
 
 .scan .progress-fill { transition: none; }
 
-.similar-head .pick-hint { margin-top: 5.4cqw; }
+.similar-head { padding-bottom: 4.5cqw; }
 
 .group {
   margin-top: 6cqw;
@@ -1054,7 +1056,9 @@
 }
 
 /* A circled photo is printed a little darker under its circle. */
-.cell::after {
+.cell::after,
+.bin-cell::after,
+.strip-cell::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -1063,7 +1067,10 @@
   transition: opacity 0.25s;
 }
 
-.cell.is-picked::after { opacity: 1; }
+.cell.is-picked::after,
+.bin-cell:not(.is-restored)::after,
+.viewer:not(.is-restored) .strip-cell::after,
+.strip-cell:not(.is-current)::after { opacity: 1; }
 
 .mark-pick {
   z-index: 1;
@@ -1138,13 +1145,127 @@
   color: var(--queue);
 }
 
+/* A photo opened full screen, over the status bar too, and on black in both appearances. demo.js
+   grows it out of the photo that was tapped. */
+.viewer {
+  --queue: #f5a623;
+  --crayon: #f5a623;
+  --danger: #ff6a55;
+  --on-danger: #000000;
+  position: absolute;
+  inset: 0;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #000000;
+  color: var(--print);
+  visibility: hidden;
+}
+
+.viewer-photo {
+  display: block;
+  width: 100%;
+}
+
+.viewer-top {
+  position: absolute;
+  inset: 15cqw 4cqw auto;
+  display: grid;
+  place-items: center;
+  height: 11.2cqw;
+}
+
+.viewer-close {
+  position: absolute;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 11.2cqw;
+  height: 11.2cqw;
+  border-radius: 50%;
+  background: rgba(60, 60, 62, 0.6);
+}
+
+.viewer-close svg { width: 6cqw; height: 6cqw; }
+
+.viewer-date {
+  margin: 0;
+  font-size: 3.8cqw;
+  text-align: center;
+}
+
+.viewer-date small {
+  display: block;
+  margin-top: 0.5cqw;
+  color: #a39e94;
+  font-size: 3cqw;
+}
+
+.viewer-bottom {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 4cqw 4cqw 11.5cqw;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+}
+
+/* Every photo in the bin, small, with the open one framed. */
+.viewer-strip {
+  display: flex;
+  gap: 1cqw;
+}
+
+.strip-cell {
+  position: relative;
+  width: 9.7cqw;
+  height: 12.7cqw;
+  overflow: hidden;
+  border-radius: 1cqw;
+}
+
+.strip-cell.is-current {
+  width: 12.7cqw;
+  outline: 0.5cqw solid var(--print);
+}
+
+.strip-cell img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* As tall as the English Delete button, which takes two lines, so the strip stays put when Put Back
+   replaces the two buttons. */
+.viewer-actions {
+  display: flex;
+  align-items: center;
+  gap: 2.1cqw;
+  min-height: 14cqw;
+  margin-top: 3cqw;
+}
+
+.viewer-actions .btn {
+  flex: 1;
+  height: auto;
+  min-height: 11.2cqw;
+  padding: 1.6cqw 2cqw;
+  text-align: left;
+}
+
+.btn-restore { border: 0.25cqw solid var(--print); }
+
+.viewer.is-restored .btn-restore,
+.viewer.is-restored .btn-danger,
+.viewer:not(.is-restored) .btn-move { display: none; }
+
 /* Shared phone overlays */
 
 .touch {
   position: absolute;
   top: 0;
   left: 0;
-  z-index: 30;
+  z-index: 50;
   width: 11cqw;
   height: 11cqw;
   margin: -5.5cqw 0 0 -5.5cqw;
@@ -1167,6 +1288,8 @@
   border-radius: 1cqw;
   background: var(--ink);
 }
+
+.viewer .home-indicator { background: #6b6b6b; }
 
 /* More features: each title over an ink rule. */
 

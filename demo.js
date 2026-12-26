@@ -100,8 +100,8 @@
     });
   }
 
-  // Swipe cleanup: circle a shaky night shot and, by mistake, a kitten; keep the corgi; restore
-  // the kitten from the Review Bin; delete the rest.
+  // Swipe cleanup: circle a shaky night shot and, by mistake, a kitten; keep the corgi; open the
+  // kitten in the Review Bin and restore it; delete the rest.
   function swipeScene(section) {
     var screen = $(section, ".phone-screen");
     var touch = $(section, ".touch");
@@ -112,7 +112,8 @@
     var keepLabel = $(section, ".decision-keep");
     var undo = $(section, ".ctl-undo");
     var kitten = $(section, '[data-cell="kitten"]');
-    var night = $(section, '[data-cell="night"]');
+    var viewer = $(section, ".viewer");
+    var stripCircle = $(section, ".strip-cell.is-current .pen");
     var alertLayer = $(section, ".alert-layer");
     var alertBox = $(section, ".ios-alert");
     var sheetLayer = $(section, ".sheet-layer");
@@ -139,7 +140,6 @@
         card.style.opacity = rel < 0 || rel > 1 ? "0" : "1";
         card.style.zIndex = String(10 - Math.abs(rel));
         $$(card, ".mark").forEach(function (el) { el.style.strokeDashoffset = ""; });
-        $(card, ".zoom-hint").style.opacity = rel === 0 ? "1" : "0";
       });
       binLabel.style.opacity = "0";
       keepLabel.style.opacity = "0";
@@ -150,19 +150,21 @@
       bin.style.transform = name === "bin" ? "none" : "translateX(100%)";
     }
 
-    function setBinCount(count) {
-      setText(section, "[data-bin-count]", count);
-      setText(section, "[data-bin-size]", count === 2 ? "5 MB" : "2 MB");
+    // Once restored, the kitten is no longer counted. It keeps its place in the bin without the
+    // circle, like in the app.
+    function setRestored(restored) {
+      kitten.classList.toggle("is-restored", restored);
+      viewer.classList.toggle("is-restored", restored);
+      stripCircle.style.strokeDashoffset = "";
+      setText(section, "[data-bin-count]", restored ? 1 : 2);
+      setText(section, "[data-bin-size]", restored ? "2 MB" : "5 MB");
     }
 
-    function setBin(withKitten) {
-      [kitten, night].forEach(function (cell) {
-        cell.style.transform = "";
-        cell.style.opacity = "";
-        $(cell, ".pen").style.strokeDashoffset = "";
-      });
-      kitten.style.display = withKitten ? "" : "none";
-      setBinCount(withKitten ? 2 : 1);
+    function showViewer(visible) {
+      viewer.style.visibility = visible ? "visible" : "hidden";
+      viewer.style.opacity = "";
+      viewer.style.transform = "";
+      viewer.style.borderRadius = "";
     }
 
     function hideOverlays() {
@@ -172,16 +174,17 @@
       sheetLayer.style.visibility = "hidden";
       scrim.style.opacity = "0";
       sheet.style.transform = "translateY(100%)";
+      showViewer(false);
       touch.style.opacity = "0";
       setText(section, "[data-result-size]", "2");
     }
 
     // swiped is also the index of the card on top.
-    function setup(swiped, screenName, withKitten) {
+    function setup(swiped, screenName, restored) {
       showScreen(screenName);
       layoutCards(swiped);
       setProgress(swiped);
-      setBin(withKitten);
+      setRestored(restored);
       hideOverlays();
     }
 
@@ -227,7 +230,6 @@
           moves.push(run.animate(next, [{ transform: behind }, { transform: "none" }], {
             duration: 360, delay: 60, easing: "cubic-bezier(0.3, 1.35, 0.5, 1)"
           }));
-          moves.push(run.animate($(next, ".zoom-hint"), [{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: 200 }));
         }
         if (after) {
           after.style.zIndex = "8";
@@ -240,6 +242,22 @@
       }).then(function () {
         layoutCards(index + 1);
       });
+    }
+
+    // The opened photo grows out of its place in the bin, and shrinks back into it.
+    function zoomViewer(run, open) {
+      var place = center(screen, kitten);
+      var small = "translate(" + (place.x - screen.clientWidth / 2) + "px, " +
+        (place.y - screen.clientHeight / 2) + "px) scale(" + kitten.offsetWidth / screen.clientWidth + ")";
+      var frames = [
+        { opacity: 0, transform: small, borderRadius: "40px" },
+        { opacity: 1, offset: open ? 0.4 : 0.6 },
+        { opacity: 1, transform: "none", borderRadius: "0px" }
+      ];
+      viewer.style.visibility = "visible";
+      return run.animate(viewer, open ? frames : frames.reverse(), {
+        duration: 460, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)"
+      }).then(function () { showViewer(open); });
     }
 
     function countUp(run, to) {
@@ -266,7 +284,7 @@
     var steps = [
       {
         // Swipe left: a shaky night shot, then the kitten (the "mistake").
-        enter: function () { setup(0, "swipe", true); },
+        enter: function () { setup(0, "swipe", false); },
         run: function (run) {
           return run.wait(500)
             .then(function () { return swipeCard(run, 0, true, false); })
@@ -275,26 +293,26 @@
             .then(function () { setProgress(2); return run.wait(800); });
         },
         still: function () {
-          setup(0, "swipe", true);
+          setup(0, "swipe", false);
           hold(cards[0], true);
         }
       },
       {
         // Swipe right: keep the corgi.
-        enter: function () { setup(2, "swipe", true); },
+        enter: function () { setup(2, "swipe", false); },
         run: function (run) {
           return run.wait(300)
             .then(function () { return swipeCard(run, 2, false, false); })
             .then(function () { setProgress(3); return run.wait(900); });
         },
         still: function () {
-          setup(2, "swipe", true);
+          setup(2, "swipe", false);
           hold(cards[2], false);
         }
       },
       {
-        // Open the Review Bin and tap the kitten to restore it.
-        enter: function () { setup(3, "swipe", true); },
+        // Open the Review Bin, tap the kitten to see it up close, and restore it there.
+        enter: function () { setup(3, "swipe", false); },
         run: function (run) {
           var push = { duration: 480, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" };
           return Promise.all([
@@ -305,39 +323,37 @@
           }).then(function () {
             return tap(run, touch, screen, kitten);
           }).then(function () {
-            // The circle comes off first, then the photo leaves the Review Bin.
-            return run.animate($(kitten, ".pen"), [{ strokeDashoffset: 0 }, { strokeDashoffset: hidden }], {
+            return zoomViewer(run, true);
+          }).then(function () {
+            return run.wait(900);
+          }).then(function () {
+            return tap(run, touch, screen, $(section, "[data-restore]"));
+          }).then(function () {
+            setRestored(true);
+            return run.animate(stripCircle, [{ strokeDashoffset: 0 }, { strokeDashoffset: hidden }], {
               duration: 320, easing: "ease-in"
             });
           }).then(function () {
-            var before = night.getBoundingClientRect();
-            return run.animate(kitten, [
-              { opacity: 1, transform: "none" },
-              { opacity: 0, transform: "scale(0.6)" }
-            ], { duration: 240, easing: "ease-in" }).then(function () {
-              kitten.style.display = "none";
-              setBinCount(1);
-              var after = night.getBoundingClientRect();
-              var dx = before.left - after.left;
-              return run.animate(night, [
-                { transform: "translateX(" + dx + "px)" },
-                { transform: "none" }
-              ], { duration: 320, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" });
-            });
+            return run.wait(500);
           }).then(function () {
-            return run.wait(900);
+            return tap(run, touch, screen, $(section, "[data-close]"));
+          }).then(function () {
+            return zoomViewer(run, false);
+          }).then(function () {
+            return run.wait(1100);
           });
         },
         still: function () {
-          setup(3, "bin", true);
-          var p = center(screen, kitten);
+          setup(3, "bin", false);
+          showViewer(true);
+          var p = center(screen, $(section, "[data-restore]"));
           touch.style.transform = at(p);
           touch.style.opacity = "1";
         }
       },
       {
         // Delete: iOS asks, then the result sheet counts up what was freed.
-        enter: function () { setup(3, "bin", false); },
+        enter: function () { setup(3, "bin", true); },
         run: function (run) {
           return run.wait(400).then(function () {
             return tap(run, touch, screen, $(section, "[data-delete]"));
@@ -371,7 +387,7 @@
           });
         },
         still: function () {
-          setup(3, "bin", false);
+          setup(3, "bin", true);
           sheetLayer.style.visibility = "visible";
           scrim.style.opacity = "1";
           sheet.style.transform = "none";
